@@ -299,19 +299,27 @@ function longScore(i) {
   return { sc: Math.round(clamp(sc, 0, 100)), why };
 }
 
+const GOOD = 45;   // バックテストで成績が良かった点数（45点以上の帯は期待値1.0超）
 function top3(items) {
-  const ranked = items.filter(i => i.ttPass === 8).map(i => { const r = longScore(i); return r && { i, ...r }; })
-    .filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 3);
-  if (!ranked.length) return '';
+  const all = items.filter(i => i.ttPass === 8).map(i => { const r = longScore(i); return r && { i, ...r }; })
+    .filter(Boolean).sort((a, b) => b.sc - a.sc);
+  if (!all.length) return '';
+  const ranked = all.slice(0, 3), good = all.filter(x => x.sc >= GOOD);
   const ms = D.market?.state || '不明';
-  return `<section class="top3"><h2>総合スコア トップ3</h2>
-    ${ranked.map(({ i, sc, why }, k) => `<div class="r"><span class="rk">${k + 1}</span>
+  const row = ({ i, sc, why }, k) => `<div class="r"><span class="rk">${k + 1}</span>
       <div class="bd"><div class="nm">${esc(i.name)} <span class="code">${esc(i.code)}</span></div>
       <div class="why">${why.join('・') || '—'}　買い ${yen(i.pivot)} / 損切り ${yen(i.pivot * (1 - (i.stopPct ?? 7) / 100))}</div>
       ${i.cs ? `<div class="why">握力（CAN-SLIM）：${csCount(i)}/7文字</div>` : ''}</div>
-      <span class="sc">点<b>${sc}</b></span></div>`).join('')}
+      <span class="sc">点<b>${sc}</b></span></div>`;
+  const rest = good.slice(3);
+  return `<section class="top3"><h2>総合スコア トップ3</h2>
+    ${ranked.map(row).join('')}
+    <details${rest.length ? '' : ' hidden'}><summary>${GOOD}点以上の候補をすべて見る（全${good.length}銘柄）›</summary>
+      ${rest.map((x, k) => row(x, k + 3)).join('')}</details>
+    ${!good.length ? `<div class="why" style="margin-top:4px">今日は${GOOD}点以上の候補がありません。</div>` : ''}
     ${ms !== '上昇トレンド' ? `<div class="warn">⚠ 地合いが「${esc(ms)}」です。オニールは上昇トレンド以外での新規買いを勧めていません。</div>` : ''}
-    <div class="why" style="margin-top:4px">ミネルヴィニの重視点に沿った配点（VCP・ベースの質30／リーダー性25〈RS・RSライン〉／ブレイクの出来高15／リスクの小ささ15／業績10／ステージの若さ5）による機械的な順位です。RS 80以上で、ピボットの-3%〜+5%にいる銘柄だけが対象で、決算前14日以内と値動きが止まった銘柄（TOB等）は除外しています。</div></section>`;
+    <div class="why" style="margin-top:4px">ミネルヴィニの重視点に沿った配点（VCP・ベースの質30／リーダー性25〈RS・RSライン〉／ブレイクの出来高15／リスクの小ささ15／業績10／ステージの若さ5）による機械的な順位です。RS 80以上で、ピボットの-3%〜+5%にいる銘柄だけが対象で、決算前14日以内と値動きが止まった銘柄（TOB等）は除外しています。</div>
+    <div class="why" style="margin-top:4px">過去のバックテストでは、点数が高いほど成績が良く（${GOOD}点以上は1回あたりの期待値が損切り幅の約1倍）、上位3つに絞るより${GOOD}点以上から幅広く選ぶほうが安定していました。</div></section>`;
 }
 
 function secRank(name) {
