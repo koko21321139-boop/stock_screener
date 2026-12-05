@@ -1,0 +1,45 @@
+name: スマホ通知
+
+on:
+  workflow_run:
+    workflows: ["スクリーニング", "地合い回復の合図", "short-screen"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: notify
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main               # 直前の自動実行が保存した最新のデータを使う
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 変化があればスマホに通知（ntfy）
+        run: python scripts/notify.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NOTIFY_FLAG: "🇯🇵"
+          APP_URL: "https://koko21321139-boop.github.io/stock_screener/"
+          STOP_MODE: "atr"
+          CURRENCY: "JPY"
+      - name: 通知した状態を保存（次回は差分だけ通知するため）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notify_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "通知の状態を更新"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
