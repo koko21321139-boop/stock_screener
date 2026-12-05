@@ -110,6 +110,11 @@ input[type=search]{width:100%;font:inherit;padding:9px 11px;border:1px solid var
 .top3 .sc{text-align:right;font-size:11px;color:var(--muted);line-height:1.1}
 .top3 .sc b{display:block;font-size:18px;color:var(--ink);font-family:var(--num)}
 .top3 .warn{font-size:11.5px;color:#9a6700;margin-top:4px}
+.sig{border-radius:12px;padding:9px 12px;margin-bottom:10px;font-size:13px;line-height:1.5;border:1px solid var(--line);background:var(--card)}
+.sig b{font-size:14px}
+.sig.go{background:var(--ok-soft);border-color:var(--ok)} .sig.attempt{background:#fdf1d8;border-color:#e0b44a} .sig.wait{background:var(--down-soft);border-color:var(--down)}
+@media (prefers-color-scheme:dark){.sig.attempt{background:#3a2e14}}
+.sig small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
 .more{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px}
 </style>
 </head>
@@ -322,6 +327,26 @@ function top3(items) {
     <div class="why" style="margin-top:4px">過去のバックテストでは、点数が高いほど成績が良く（${GOOD}点以上は1回あたりの期待値が損切り幅の約1倍）、上位3つに絞るより${GOOD}点以上から幅広く選ぶほうが安定していました。</div></section>`;
 }
 
+// 地合い回復の合図（フォロースルーデー）：data/market_signal.json（scripts/market_signal.py が作る）
+let SIG = null;
+const SIG_HEAD = { go: '🟢 買い再開の合図：フォロースルーデー点灯', attempt: '🟡 反発の試み中：フォロースルーデー待ち',
+  wait: '🔴 下落中：新規の買いは控える局面', neutral: '⚪ 大きな調整なし（地合いは50日線・200日線の判定で）' };
+function sigBanner() {
+  if (!SIG?.indices?.length) return '';
+  const o = SIG.overall || 'neutral';
+  return `<div class="sig ${o}"><b>${SIG_HEAD[o] || ''}</b>
+    ${SIG.indices.map(x => `<small>${esc(x.name)}：${esc(x.label)}</small>`).join('')}</div>`;
+}
+function sigCards() {
+  if (!SIG?.indices?.length) return '';
+  return `<div class="sec">地合い回復の合図（フォロースルーデー）</div>` + SIG.indices.map(x => `<article class="card">
+    <div class="row1"><span class="name" style="max-width:none">${esc(x.name)}</span><span class="meta" style="margin-left:auto">${esc((x.asof || '').slice(5).replace('-', '/'))}時点</span></div>
+    <div style="font-weight:700;margin-top:4px">${esc(x.label)}</div>
+    <div class="meta" style="margin-top:4px;line-height:1.6">${esc(x.detail)}</div>
+    ${x.depth != null ? `<div class="meta" style="margin-top:4px">直近の安値 ${esc((x.lowDate || '').slice(5).replace('-', '/'))}（高値から-${x.depth}%）</div>` : ''}</article>`).join('') +
+    `<p class="note">フォロースルーデーは、指数が調整（5%以上の下落）で安値をつけた後、反発の試み4日目以降に、+1.2%以上の上昇と前日を上回る出来高がそろった日です。オニールは、これを新規の買いを再開してよい合図としています。ただし合図の後に失敗することもあるため、最初は少額から始め、損切りを徹底します。</p>`;
+}
+
 function secRank(name) {
   const x = (D.sectors || []).find(s => s.name === name);
   return x?.rank ? `（${x.rank}位）` : '';
@@ -410,6 +435,7 @@ function marketView() {
     <ul class="check">${p(m.above50, '50日線の上')}${p(m.above200, '200日線の上')}${p(m.ma50over200, '50日線 > 200日線')}
       ${p(m.distDays <= 4, `売り抜け日（25日間）：${m.distDays ?? '—'}日（5日以上で警戒）`)}</ul></article>
     <p class="note">CAN-SLIMの「M」です。売り抜け日は、指数が0.2%以上下げ、出来高が前日より増えた日です。O'Neilは、上昇トレンドのときだけ新規の買いを勧めています。</p>
+    ${sigCards()}
     ${perfView()}
     <div class="sec">通過銘柄数の推移</div>
     <article class="card">${Object.entries(HIST).slice(-30).map(([d, c]) => `<div class="meta" style="display:flex;gap:8px"><span style="width:44px">${d.slice(5).replace('-', '/')}</span><span style="flex:1;background:var(--accent-soft);border-radius:4px"><span style="display:block;height:12px;border-radius:4px;background:var(--accent);width:${Math.min(100, c.length / Math.max(...Object.values(HIST).map(x => x.length), 1) * 100)}%"></span></span><span style="width:32px;text-align:right">${c.length}</span></div>`).join('') || '<div class="empty">まだ記録がありません</div>'}</article>`;
@@ -423,7 +449,7 @@ function render() {
   $('#n-pass').textContent = pass.length; $('#n-near').textContent = near.length;
   const ms = D.market?.state || '不明';
   $('#sub').innerHTML = `${D.asof.replaceAll('-', '/')} 終値・${D.count}銘柄　地合い <span class="mkt ${ms === '上昇トレンド' ? 'good' : ms.startsWith('注意') ? 'warn' : 'bad'}">${esc(ms)}</span>`;
-  if (state.tab === 'pass') m.innerHTML = top3(pass) + list(pass);
+  if (state.tab === 'pass') m.innerHTML = sigBanner() + top3(pass) + list(pass);
   else if (state.tab === 'near') m.innerHTML = list(near);
   else if (state.tab === 'market') m.innerHTML = marketView();
   else if (state.tab === 'sector') m.innerHTML = sectorView();
@@ -485,6 +511,7 @@ async function boot() {
     const [a, b] = await Promise.all([fetch('data/screen.json', { cache: 'no-cache' }), fetch('data/history.json', { cache: 'no-cache' })]);
     if (!a.ok) throw new Error(a.status);
     D = await a.json(); HIST = b.ok ? await b.json() : {};
+    try { const g = await fetch('data/market_signal.json', { cache: 'no-cache' }); SIG = g.ok ? await g.json() : null; } catch { SIG = null; }
     try { const x = await fetch('data/exclude.json', { cache: 'no-cache' }); EXCL = x.ok ? await x.json() : {}; } catch { EXCL = {}; }
     D.items = D.items.filter(i => !EXCL[i.code]);   // TOBなどで除外した銘柄を外す（data/exclude.json）
     render();
