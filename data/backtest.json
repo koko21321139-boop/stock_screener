@@ -1,0 +1,885 @@
+{
+ "updated": "2026-12-05T17:02+09:00",
+ "from": "2024-12-24",
+ "to": "2026-08-12",
+ "dates": 80,
+ "universe": 1539,
+ "rules": {
+  "entry": "ピボットで買い（すでに超えていれば翌日寄り付き、手前なら10日以内に超えたら）",
+  "stop": "ATRの2倍（3〜8%）",
+  "target": "+20%",
+  "hold": "最長63営業日",
+  "note": "業績は一律5点・決算前除外なし。手数料・スリッページ考慮なし。今の構成銘柄で計算。"
+ },
+ "groups": {
+  "top3": {
+   "signals": 239,
+   "trades": 238,
+   "fillRate": 100,
+   "win": 41,
+   "avg": 3.68,
+   "median": -3.97,
+   "avgWin": 17.48,
+   "avgLoss": -5.97,
+   "expR": 0.74,
+   "pf": 2.05,
+   "byExit": {
+    "stop": 58,
+    "target": 31,
+    "time": 11
+   },
+   "days": 21.5
+  },
+  "top1": {
+   "signals": 80,
+   "trades": 80,
+   "fillRate": 100,
+   "win": 40,
+   "avg": 3.82,
+   "median": -3.82,
+   "avgWin": 17.69,
+   "avgLoss": -5.43,
+   "expR": 0.88,
+   "pf": 2.17,
+   "byExit": {
+    "stop": 59,
+    "target": 32,
+    "time": 9
+   },
+   "days": 21.4
+  },
+  "eligible": {
+   "signals": 7283,
+   "trades": 6321,
+   "fillRate": 87,
+   "win": 43,
+   "avg": 4.5,
+   "median": -3.75,
+   "avgWin": 18.23,
+   "avgLoss": -5.92,
+   "expR": 0.9,
+   "pf": 2.34,
+   "byExit": {
+    "stop": 56,
+    "target": 34,
+    "time": 10
+   },
+   "days": 22.6
+  },
+  "ttpass": {
+   "signals": 21441,
+   "trades": 13666,
+   "fillRate": 64,
+   "win": 41,
+   "avg": 3.89,
+   "median": -3.92,
+   "avgWin": 18.03,
+   "avgLoss": -6.03,
+   "expR": 0.79,
+   "pf": 2.1,
+   "byExit": {
+    "stop": 58,
+    "target": 32,
+    "time": 10
+   },
+   "days": 22.3
+  }
+ },
+ "byScore": [
+  {
+   "range": "0〜35点",
+   "signals": 1468,
+   "trades": 1110,
+   "fillRate": 76,
+   "win": 41,
+   "avg": 3.6,
+   "median": -4.69,
+   "avgWin": 18.27,
+   "avgLoss": -6.59,
+   "expR": 0.65,
+   "pf": 1.93,
+   "byExit": {
+    "stop": 58,
+    "target": 32,
+    "time": 10
+   },
+   "days": 22.4
+  },
+  {
+   "range": "35〜40点",
+   "signals": 1451,
+   "trades": 1207,
+   "fillRate": 83,
+   "win": 41,
+   "avg": 3.64,
+   "median": -4.35,
+   "avgWin": 17.91,
+   "avgLoss": -6.26,
+   "expR": 0.71,
+   "pf": 1.98,
+   "byExit": {
+    "stop": 58,
+    "target": 32,
+    "time": 9
+   },
+   "days": 22.0
+  },
+  {
+   "range": "40〜45点",
+   "signals": 1462,
+   "trades": 1278,
+   "fillRate": 87,
+   "win": 44,
+   "avg": 4.65,
+   "median": -3.74,
+   "avgWin": 18.25,
+   "avgLoss": -5.93,
+   "expR": 0.95,
+   "pf": 2.39,
+   "byExit": {
+    "stop": 56,
+    "target": 34,
+    "time": 10
+   },
+   "days": 23.1
+  },
+  {
+   "range": "45〜51点",
+   "signals": 1453,
+   "trades": 1337,
+   "fillRate": 92,
+   "win": 45,
+   "avg": 5.25,
+   "median": -3.42,
+   "avgWin": 18.57,
+   "avgLoss": -5.56,
+   "expR": 1.04,
+   "pf": 2.71,
+   "byExit": {
+    "stop": 55,
+    "target": 37,
+    "time": 9
+   },
+   "days": 22.4
+  },
+  {
+   "range": "51〜100点",
+   "signals": 1449,
+   "trades": 1389,
+   "fillRate": 96,
+   "win": 45,
+   "avg": 5.11,
+   "median": -3.32,
+   "avgWin": 18.09,
+   "avgLoss": -5.36,
+   "expR": 1.1,
+   "pf": 2.72,
+   "byExit": {
+    "stop": 55,
+    "target": 35,
+    "time": 10
+   },
+   "days": 23.1
+  }
+ ],
+ "byMarket": {
+  "up": {
+   "signals": 180,
+   "trades": 179,
+   "fillRate": 99,
+   "win": 36,
+   "avg": 2.81,
+   "median": -4.26,
+   "avgWin": 18.0,
+   "avgLoss": -5.85,
+   "expR": 0.57,
+   "pf": 1.75,
+   "byExit": {
+    "stop": 63,
+    "target": 28,
+    "time": 9
+   },
+   "days": 19.9
+  },
+  "notup": {
+   "signals": 59,
+   "trades": 59,
+   "fillRate": 100,
+   "win": 56,
+   "avg": 6.34,
+   "median": 6.0,
+   "avgWin": 16.44,
+   "avgLoss": -6.49,
+   "expR": 1.26,
+   "pf": 3.21,
+   "byExit": {
+    "stop": 44,
+    "target": 41,
+    "time": 15
+   },
+   "days": 26.3
+  }
+ },
+ "recentPicks": [
+  {
+   "date": "2026-03-24",
+   "code": "1899",
+   "score": 53.7,
+   "rank": 1,
+   "marketUp": false,
+   "result": {
+    "ret": -6.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "code": "2874",
+   "score": 49.3,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "code": "9072",
+   "score": 41.6,
+   "rank": 3,
+   "marketUp": false,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-31",
+   "code": "4061",
+   "score": 49.5,
+   "rank": 1,
+   "marketUp": false,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-31",
+   "code": "6376",
+   "score": 48.9,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-31",
+   "code": "7384",
+   "score": 47.9,
+   "rank": 3,
+   "marketUp": false,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-04-07",
+   "code": "8387",
+   "score": 53.8,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-04-07",
+   "code": "9075",
+   "score": 48.2,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-07",
+   "code": "9532",
+   "score": 47.9,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -5.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-14",
+   "code": "5208",
+   "score": 59.1,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -5.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-14",
+   "code": "6644",
+   "score": 55.8,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -15.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-14",
+   "code": "6490",
+   "score": 55.3,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -7.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-21",
+   "code": "7762",
+   "score": 59.9,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -4.1,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-21",
+   "code": "5331",
+   "score": 56.9,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-04-21",
+   "code": "5208",
+   "score": 55.6,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -6.5,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-28",
+   "code": "1939",
+   "score": 59.9,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -4.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-28",
+   "code": "8399",
+   "score": 56.6,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-04-28",
+   "code": "6508",
+   "score": 54.2,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 21.6,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-05-11",
+   "code": "5821",
+   "score": 61.0,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-11",
+   "code": "6383",
+   "score": 54.2,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.6,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-11",
+   "code": "4182",
+   "score": 53.8,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -6.6,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-18",
+   "code": "8361",
+   "score": 56.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -6.7,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-18",
+   "code": "3132",
+   "score": 52.8,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-18",
+   "code": "5301",
+   "score": 52.6,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "code": "8707",
+   "score": 54.4,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "code": "8361",
+   "score": 53.0,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -6.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-05-25",
+   "code": "5563",
+   "score": 52.7,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "code": "4980",
+   "score": 52.9,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -11.7,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "code": "4043",
+   "score": 50.1,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -8.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-01",
+   "code": "3101",
+   "score": 48.7,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-08",
+   "code": "6742",
+   "score": 55.4,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-08",
+   "code": "9678",
+   "score": 49.7,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-08",
+   "code": "8381",
+   "score": 48.9,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-06-15",
+   "code": "6407",
+   "score": 58.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-15",
+   "code": "6266",
+   "score": 54.9,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-06-15",
+   "code": "6376",
+   "score": 54.3,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "code": "6490",
+   "score": 53.0,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "code": "7609",
+   "score": 47.9,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -8.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-22",
+   "code": "6941",
+   "score": 47.7,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-29",
+   "code": "8387",
+   "score": 50.2,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-06-29",
+   "code": "9983",
+   "score": 48.5,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.1,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-06-29",
+   "code": "9962",
+   "score": 46.8,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -7.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-06",
+   "code": "8418",
+   "score": 59.8,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -5.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-06",
+   "code": "6785",
+   "score": 57.3,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -8.1,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-06",
+   "code": "6324",
+   "score": 54.2,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-13",
+   "code": "7600",
+   "score": 55.5,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -7.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-13",
+   "code": "8306",
+   "score": 52.6,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 0.4,
+    "exit": "time"
+   }
+  },
+  {
+   "date": "2026-07-13",
+   "code": "9304",
+   "score": 49.9,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-21",
+   "code": "7322",
+   "score": 60.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-21",
+   "code": "8393",
+   "score": 56.6,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-07-21",
+   "code": "6098",
+   "score": 54.4,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 29.3,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "code": "2674",
+   "score": 62.7,
+   "rank": 1,
+   "marketUp": false,
+   "result": {
+    "ret": -5.6,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "code": "8541",
+   "score": 56.4,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-07-28",
+   "code": "2810",
+   "score": 54.9,
+   "rank": 3,
+   "marketUp": false,
+   "result": {
+    "ret": -3.4,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-08-04",
+   "code": "2371",
+   "score": 66.4,
+   "rank": 1,
+   "marketUp": false,
+   "result": {
+    "ret": 0.6,
+    "exit": "time"
+   }
+  },
+  {
+   "date": "2026-08-04",
+   "code": "6250",
+   "score": 49.0,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": 6.0,
+    "exit": "time"
+   }
+  },
+  {
+   "date": "2026-08-04",
+   "code": "6742",
+   "score": 47.8,
+   "rank": 3,
+   "marketUp": false,
+   "result": {
+    "ret": 20.2,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "code": "2371",
+   "score": 53.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -0.1,
+    "exit": "time"
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "code": "2108",
+   "score": 52.8,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -6.4,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-08-12",
+   "code": "8334",
+   "score": 52.8,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  }
+ ]
+}
