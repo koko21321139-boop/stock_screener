@@ -33,6 +33,11 @@ TT_LABELS = [
 ]
 
 
+def today_jst():
+    """日本時間の今日。GitHub Actions は世界標準時（UTC）で動くため、date.today() だと朝は前日になる。"""
+    return dt.datetime.now(JST).date()
+
+
 def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
@@ -153,7 +158,7 @@ def fetch_fundamentals(ticker):
     """CAN-SLIM の C・A・I に使う決算データ。取れない項目は None。"""
     import yfinance as yf
     t = yf.Ticker(ticker)
-    f = {"fetched": dt.date.today().isoformat()}
+    f = {"fetched": today_jst().isoformat()}
     try:
         info = t.info or {}
     except Exception:
@@ -207,7 +212,7 @@ def next_earnings(t):
     try:
         cal = t.calendar
         dates = cal.get("Earnings Date") if isinstance(cal, dict) else list(cal.loc["Earnings Date"])
-        today = dt.date.today()
+        today = today_jst()
         ds = sorted(pd.Timestamp(x).date() for x in (dates or []) if x is not None)
         ds = [x for x in ds if x >= today]
         return ds[0].isoformat() if ds else None
@@ -297,6 +302,8 @@ def evaluate(df, bench=None):
     turnover = (c.iloc[-20:] * v.iloc[-20:]).mean()
     con = contractions(h, l)
     pivot = h.iloc[-21:-1].max()     # 直近 20 日（当日を除く）の高値
+    rng = h.iloc[-1] - l.iloc[-1]
+    close_pos = (last - l.iloc[-1]) / rng if rng > 0 else 0.5   # 当日の値幅の中で、どの位置で引けたか（1＝高値引け）
     fromHigh = (last / hi52 - 1) * 100
     # 50日線からの乖離（ミネルヴィニは伸びきった所での買いを戒める）
     ext50 = (last / ma50.iloc[-1] - 1) * 100
@@ -333,9 +340,12 @@ def evaluate(df, bench=None):
         "ud": ud, "tight": tight, "pocket": pocket, "atrPct": atr_pct, "stopPct": stop_pct,
         "volRatio": v.iloc[-1] / vol50 if vol50 else None, "dryUp": vol10 / vol50 if vol50 else None,
         "turnover": turnover, "con": con,
-        # VCP 候補：値幅が段階的に縮み、直近は 10% 以内、出来高も細っている
-        "vcp": bool(con[0] > con[1] > con[2] and con[2] <= 10 and vol50 and vol10 / vol50 < 0.8),
-        "breakout": bool(last > pivot and vol50 and v.iloc[-1] >= 1.5 * vol50),
+        # VCP 候補：値幅が段階的に縮み、直近は 10% 以内、出来高も細っていて、
+        # ピボットの ±5% 以内（ベースの右側）にいる（ベースの下の方で縮んでいるだけの銘柄を除く）
+        "vcp": bool(con[0] > con[1] > con[2] and con[2] <= 10 and vol50 and vol10 / vol50 < 0.8
+                    and abs(last / pivot - 1) <= 0.05),
+        # ブレイク：ピボット超え〜+5%以内（伸びきりを除く）、当日の値幅の上半分で引け（上ヒゲを除く）、出来高1.5倍以上
+        "breakout": bool(pivot < last <= pivot * 1.05 and close_pos >= 0.5 and vol50 and v.iloc[-1] >= 1.5 * vol50),
         "pivot": pivot, "toPivot": (pivot / last - 1) * 100,
         "newHigh": bool(h.iloc[-1] >= hi52),
         "ma": (ma50.iloc[-1], ma150.iloc[-1], ma200.iloc[-1]),
@@ -350,7 +360,7 @@ def market_state(df):
     c, v = df["Close"], df["Volume"].fillna(0)
     ma50, ma200 = c.rolling(50).mean(), c.rolling(200).mean()
     ret = c.pct_change()
-    dist = int(((ret.iloc[-25:] <= -0.002) & (v.iloc[-25:] > v.shift(1).iloc[-25:])).sum())
+    dist = count_distribution(c, v)
     above50, above200, up = c.iloc[-1] > ma50.iloc[-1], c.iloc[-1] > ma200.iloc[-1], ma50.iloc[-1] > ma200.iloc[-1]
     if above50 and above200 and up and dist <= 4:
         state = "上昇トレンド"
@@ -361,6 +371,20 @@ def market_state(df):
     return {"state": state, "close": r(c.iloc[-1], 0), "above50": bool(above50), "above200": bool(above200),
             "ma50over200": bool(up), "distDays": dist, "chg": r((c.iloc[-1] / c.iloc[-2] - 1) * 100, 2),
             "spark": spark(c.iloc[-120:])}
+
+
+def count_distribution(c, v, days=25, reset=0.05):
+    """直近 25 日の売り抜け日（-0.2% 以上の下落＋出来高が前日より増加）を数える。
+    ただし、その日の終値からその後の終値が +5% 以上上がった売り抜け日は消える（オニール／IBD のルール）。"""
+    c25, v25, vp = c.iloc[-days:], v.iloc[-days:], v.shift(1).iloc[-days:]
+    ret = c.pct_change().iloc[-days:]
+    n = 0
+    for k in range(len(c25)):
+        if ret.iloc[k] <= -0.002 and v25.iloc[k] > vp.iloc[k]:
+            later = c25.iloc[k + 1:]
+            if later.empty or later.max() < c25.iloc[k] * (1 + reset):
+                n += 1
+    return n
 
 
 def spark(series):
@@ -400,7 +424,8 @@ def safe_perf(dfs, bench):
 
 
 def performance(dfs, bench, min_turnover, horizons=(21, 63), step=5):
-    """過去の株価から各日のトレンドテンプレート通過銘柄をさかのぼって判定し、その後の騰落率を集計する。
+    """過去の株価から各日のトレンドテンプレート通過銘柄をさかのぼって判定し、翌日の寄り付きで買った場合の
+    その後の騰落率を集計する。
     （今の構成銘柄で計算するので、上場廃止などで消えた銘柄は含まれない＝やや良く出る）"""
     if len(dfs) < 50:
         return None
@@ -408,6 +433,7 @@ def performance(dfs, bench, min_turnover, horizons=(21, 63), step=5):
     H = pd.DataFrame({k: d["High"] for k, d in dfs.items()}).reindex(C.index)
     L = pd.DataFrame({k: d["Low"] for k, d in dfs.items()}).reindex(C.index)
     V = pd.DataFrame({k: d["Volume"] for k, d in dfs.items()}).reindex(C.index).fillna(0)
+    O = pd.DataFrame({k: d["Open"] for k, d in dfs.items()}).reindex(C.index)
     m50, m150, m200 = (C.rolling(n, min_periods=n).mean() for n in (50, 150, 200))
     hi, lo = H.rolling(252, min_periods=200).max(), L.rolling(252, min_periods=200).min()
     raw = 2 * C / C.shift(63) + C / C.shift(126) + C / C.shift(189) + C / C.shift(252)
@@ -419,7 +445,7 @@ def performance(dfs, bench, min_turnover, horizons=(21, 63), step=5):
     b = bench.reindex(C.index).ffill() if bench is not None else None
     out = {}
     for hz in horizons:
-        fwd = C.shift(-hz) / C - 1
+        fwd = C.shift(-hz) / O.shift(-1) - 1      # 引け後に判定 → 翌日の寄り付きで買う
         rows = range(260, len(C) - hz, step)
         picks, univ, idx = [], [], []
         for i in rows:
@@ -486,10 +512,10 @@ def run(prices=None, fundamentals_fn=None):
     # 決算データ（トレンドテンプレートを 7 条件以上満たす銘柄だけ。キャッシュあり）
     fpath = DATA / "fundamentals.json"
     fund = load(fpath, {})
-    stale = (dt.date.today() - dt.timedelta(days=FUND_DAYS)).isoformat()
+    stale = (today_jst() - dt.timedelta(days=FUND_DAYS)).isoformat()
     need = [c for c, e in evals.items() if sum(bool(x) for x in e["tt"]) >= 7
             and (fund.get(c, {}).get("fetched", "") < stale
-                 or (fund.get(c, {}).get("nextEarnings") or "9999") < dt.date.today().isoformat())]
+                 or (fund.get(c, {}).get("nextEarnings") or "9999") < today_jst().isoformat())]
     log(f"決算データを取得 {len(need)} 銘柄")
     for i, c in enumerate(need):
         try:
@@ -522,7 +548,8 @@ def run(prices=None, fundamentals_fn=None):
         if n >= 7:
             cl, m50, m150, m200 = e["_series"]
             base = cl.iloc[-120]
-            it["spark"] = {k: [r((x / base - 1) * 100) for x in sr.iloc[-120:].values]
+            # チャート用：直近 120 日を 2 日おきに間引く（最新の日は必ず含める）。見た目はほぼ同じでデータ量は半分
+            it["spark"] = {k: [r((x / base - 1) * 100) for x in sr.iloc[-120:].values[::-1][::2][::-1]]
                            for k, sr in (("c", cl), ("m50", m50), ("m150", m150), ("m200", m200))}
             it["fund"] = {k: f.get(k) for k in ("qEpsYoY", "qRevYoY", "inst", "roe", "epsAnnual", "epsQuarter",
                                                 "epsYoYs", "revYoYs", "accelEps", "accelRev", "nextEarnings")}
