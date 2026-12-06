@@ -311,6 +311,7 @@ def evaluate(df, bench=None):
     ext50 = (last / ma50.iloc[-1] - 1) * 100
     ma25 = c.rolling(25).mean()
     ext25 = (last / ma25.iloc[-1] - 1) * 100   # 25日線からの乖離（投げ売り局面の逆張りに使う）
+    ext10 = (last / c.rolling(10).mean().iloc[-1] - 1) * 100   # 10日線からの乖離（逆張りの1回目の売りの目安）
     # RS ライン（指数に対する相対株価）が 52 週高値圏か。株価より先に高値なら「先行」
     rs_high = rs_lead = None
     if bench is not None:
@@ -340,7 +341,7 @@ def evaluate(df, bench=None):
         "rets": period_returns(c),
         "tt": tt, "rsRaw": rs_raw(c),
         "fromHigh": fromHigh, "fromLow": (last / lo52 - 1) * 100,
-        "ext50": ext50, "ext25": ext25, "extended": bool(ext50 >= 25), "rsLineHigh": rs_high, "rsLead": rs_lead,
+        "ext50": ext50, "ext25": ext25, "ext10": ext10, "extended": bool(ext50 >= 25), "rsLineHigh": rs_high, "rsLead": rs_lead,
         "ud": ud, "tight": tight, "pocket": pocket, "atrPct": atr_pct, "stopPct": stop_pct,
         "volRatio": v.iloc[-1] / vol50 if vol50 else None, "dryUp": vol10 / vol50 if vol50 else None,
         "turnover": turnover, "con": con,
@@ -564,7 +565,7 @@ def run(prices=None, fundamentals_fn=None):
               "fromHigh": r(e["fromHigh"]), "fromLow": r(e["fromLow"]), "volRatio": r(e["volRatio"], 2),
               "dryUp": r(e["dryUp"], 2), "turnover": r(e["turnover"] / 1e8, 1),
               "vcp": e["vcp"], "breakout": e["breakout"], "newHigh": e["newHigh"],
-              "ext50": r(e["ext50"]), "ext25": r(e["ext25"]), "extended": e["extended"], "rsLineHigh": e["rsLineHigh"], "rsLead": e["rsLead"],
+              "ext50": r(e["ext50"]), "ext25": r(e["ext25"]), "ext10": r(e["ext10"]), "extended": e["extended"], "rsLineHigh": e["rsLineHigh"], "rsLead": e["rsLead"],
               "ud": r(e["ud"], 2), "tight": e["tight"], "pocket": e["pocket"],
               "atrPct": r(e["atrPct"], 1), "stopPct": r(e["stopPct"], 1),
               "pivot": r(e["pivot"], 1), "toPivot": r(e["toPivot"], 1), "con": [r(x) for x in e["con"]]}

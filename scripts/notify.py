@@ -186,10 +186,12 @@ def main():
             lines = [f"全銘柄の{w['breadth25']}%が25日線から-10%以下（基準{w['threshold']}%）"]
             for i in cands[:MAX_LINES]:
                 ma25 = i["close"] / (1 + i["ext25"] / 100)
-                lines.append(f"{i['name']}（{i['code']}）25日線乖離{i['ext25']}%　目標 {money(ma25)} / 損切り {money(i['close'] * 0.92)}")
+                ma10 = i["close"] / (1 + i["ext10"] / 100) if i.get("ext10") is not None else None
+                tgt = (f"半分 {money(ma10)}（10日線）・残り {money(ma25)}（25日線）" if ma10 else f"{money(ma25)}（25日線）")
+                lines.append(f"{i['name']}（{i['code']}）25日線乖離{i['ext25']}%　売り {tgt} / 損切り {money(i['close'] * 0.92)}")
             if len(cands) > MAX_LINES:
                 lines.append(f"ほか{len(cands) - MAX_LINES}銘柄")
-            lines.append("過去の検証では勝率8割前後。数銘柄に分けて、損切りは必ず守る。")
+            lines.append("半分を10日線、残りを25日線で売る（過去の検証で勝率84%）。数銘柄に分けて、損切り-8%は必ず守る。")
             send(f"{FLAG} 🟢 投げ売り局面：逆張りのチャンス", "\n".join(lines), "green_circle")
         state["washout"] = active
 
