@@ -37,6 +37,9 @@ MARKET = os.environ.get("BT_MARKET", "1306.T")
 SUFFIX = os.environ.get("BT_SUFFIX", ".T")
 PERIOD = os.environ.get("BT_PERIOD", "3y")
 MIN_TURNOVER = float(getattr(screen, "MIN_TURNOVER", None) or os.environ.get("MIN_TURNOVER") or 1e8)
+# 信頼性を詳しく調べるルール：投げ売りの局面（出来事）ごとの成績と、1日3銘柄だけ買った場合の成績を出す
+ROBUST = ["wb_e25", "w3_e25", "e25"]
+TOP_N = 3
 
 # 条件のキー：thr＝50日線乖離（%）以下、ext25＝25日線乖離（%）以下、rsi2＝RSI(2)未満、bb＝ボリンジャー（20日）の
 #   σ以下、down3＝3日続落かつ3日間の下落率（%）以下、above200＝株価が200日線の上、ud＝上げ日÷下げ日の出来高以上
@@ -62,6 +65,13 @@ VARIANTS = {
     "wr_e25":   {"label": "TOPIXのRSI(2)<10＋25日線乖離-10%以下・25日線で売り", "m_rsi2": 10, "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
     "wb_e25":   {"label": "全銘柄の15%以上が25日線-10%以下（投げ売りの広がり）＋本銘柄も25日線乖離-10%以下", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
     "w3_bb200": {"label": "TOPIX3日で-3%以下＋ボリンジャー-2σ割れ＋200日線の上（質の良い銘柄）", "m_ret3": -3, "bb": -2, "above200": True, "stop": 0.08, "exit": "ma20", "hold": 15},
+    # ---- 40日線乖離 ----
+    "e40_10":    {"label": "40日線乖離-10%以下・40日線で売り・損切り-8%・最長20日", "ext40": -10, "stop": 0.08, "exit": "ma40", "hold": 20},
+    "e40_15":    {"label": "40日線乖離-15%以下・40日線で売り・損切り-8%・最長20日", "ext40": -15, "stop": 0.08, "exit": "ma40", "hold": 20},
+    "e40_15_200": {"label": "40日線乖離-15%以下＋200日線の上・40日線で売り", "ext40": -15, "above200": True, "stop": 0.08, "exit": "ma40", "hold": 20},
+    "wb40_e40":  {"label": "全銘柄の15%以上が40日線-10%以下（投げ売りの広がり）＋本銘柄も40日線乖離-10%以下・40日線で売り", "breadth40": 15, "ext40": -10, "stop": 0.08, "exit": "ma40", "hold": 20},
+    "wb25_e40":  {"label": "投げ売りの広がり（25日線基準15%以上）＋40日線乖離-10%以下・40日線で売り", "breadth": 15, "ext40": -10, "stop": 0.08, "exit": "ma40", "hold": 20},
+    "wb40_e40_15": {"label": "全銘柄の10%以上が40日線-15%以下＋本銘柄も40日線乖離-15%以下・40日線で売り", "breadth40_15": 10, "ext40": -15, "stop": 0.08, "exit": "ma40", "hold": 20},
 }
 
 
@@ -78,7 +88,7 @@ def prepare(df: pd.DataFrame) -> dict | None:
     d = c.diff()
     upv = v.where(d > 0, 0).rolling(50).sum()
     dnv = v.where(d < 0, 0).rolling(50).sum()
-    ma5, ma20, ma25, ma200 = (c.rolling(n).mean() for n in (5, 20, 25, 200))
+    ma5, ma20, ma25, ma40, ma200 = (c.rolling(n).mean() for n in (5, 20, 25, 40, 200))
     sd20 = c.rolling(20).std()
     dlt = c.diff()
     gain, loss = dlt.clip(lower=0), (-dlt).clip(lower=0)
@@ -88,6 +98,7 @@ def prepare(df: pd.DataFrame) -> dict | None:
     down3 = (down.rolling(3).sum() == 3) & ((c / c.shift(3) - 1) * 100 <= 0)
     return {
         "ma5": ma5.to_numpy(float), "ma20": ma20.to_numpy(float), "ma25": ma25.to_numpy(float),
+        "ma40": ma40.to_numpy(float), "ext40": ((c / ma40 - 1) * 100).to_numpy(float),
         "ma200": ma200.to_numpy(float), "rsi2": rsi2.to_numpy(float),
         "ext25": ((c / ma25 - 1) * 100).to_numpy(float), "z20": ((c - ma20) / sd20).to_numpy(float),
         "is_down3": down3.to_numpy(bool), "ret3": ((c / c.shift(3) - 1) * 100).to_numpy(float),
@@ -142,6 +153,12 @@ def signal(a: dict, t: int, v: dict) -> bool:
         return False
     if "ext25" in v and not (a["ext25"][t] <= v["ext25"]):
         return False
+    if "ext40" in v and not (a["ext40"][t] <= v["ext40"]):
+        return False
+    if "breadth40" in v and not (a["breadth40"][t] >= v["breadth40"]):
+        return False
+    if "breadth40_15" in v and not (a["breadth40_15"][t] >= v["breadth40_15"]):
+        return False
     if "rsi2" in v and not (a["rsi2"][t] < v["rsi2"]):
         return False
     if "bb" in v and not (a["z20"][t] <= v["bb"]):
@@ -159,6 +176,36 @@ def signal(a: dict, t: int, v: dict) -> bool:
     if "breadth" in v and not (a["breadth"][t] >= v["breadth"]):
         return False
     return True
+
+
+def robustness(trades: list[dict], cal: pd.DatetimeIndex) -> dict:
+    """出来事（シグナル日が5営業日以内に続く局面）ごとの成績と、1日に最も売られすぎた TOP_N 銘柄だけ買った成績。"""
+    tr = [x for x in trades if x and x.get("traded")]
+    if not tr:
+        return {}
+    pos = {d: i for i, d in enumerate(cal)}
+    days = sorted({x["_d"] for x in tr})
+    events, cur = [], [days[0]]
+    for d in days[1:]:
+        if pos.get(d, 0) - pos.get(cur[-1], 0) <= 5:
+            cur.append(d)
+        else:
+            events.append(cur); cur = [d]
+    events.append(cur)
+    ev_out = []
+    for ev in events:
+        sel = [x for x in tr if ev[0] <= x["_d"] <= ev[-1]]
+        r = np.array([x["ret"] for x in sel]) * 100
+        ev_out.append({"from": ev[0].strftime("%Y-%m-%d"), "to": ev[-1].strftime("%Y-%m-%d"), "days": len(ev),
+                       "trades": len(sel), "win": round((r > 0).mean() * 100), "avg": round(r.mean(), 2)})
+    by_day = {}
+    for x in tr:
+        by_day.setdefault(x["_d"], []).append(x)
+    top = [y for xs in by_day.values() for y in sorted(xs, key=lambda z: z["_x"])[:TOP_N]]
+    ev_avg = np.array([e["avg"] for e in ev_out])
+    return {"events": len(ev_out), "eventsWon": int((ev_avg > 0).sum()),
+            "eventAvgMean": round(float(ev_avg.mean()), 2), "eventAvgMedian": round(float(np.median(ev_avg)), 2),
+            "eventList": ev_out, f"top{TOP_N}PerDay": summarize(top)}
 
 
 def summarize(trades: list[dict]) -> dict:
@@ -209,14 +256,22 @@ def main():
                          / (-md).clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean().replace(0, np.nan))).fillna(100)
     E = pd.DataFrame({tk: pd.Series(a["ext25"], index=a["idx"]) for tk, a in A.items()})
     breadth = ((E <= -10).sum(axis=1) / E.notna().sum(axis=1).replace(0, np.nan) * 100).fillna(0)
+    E40 = pd.DataFrame({tk: pd.Series(a["ext40"], index=a["idx"]) for tk, a in A.items()})
+    n40 = E40.notna().sum(axis=1).replace(0, np.nan)
+    breadth40 = ((E40 <= -10).sum(axis=1) / n40 * 100).fillna(0)
+    breadth40_15 = ((E40 <= -15).sum(axis=1) / n40 * 100).fillna(0)
     for a in A.values():
         a["m_ret3"] = m_ret3.reindex(a["idx"]).to_numpy(float)
         a["m_rsi2"] = m_rsi2.reindex(a["idx"]).to_numpy(float)
         a["breadth"] = breadth.reindex(a["idx"]).to_numpy(float)
+        a["breadth40"] = breadth40.reindex(a["idx"]).to_numpy(float)
+        a["breadth40_15"] = breadth40_15.reindex(a["idx"]).to_numpy(float)
     years = max(1e-9, (len(mc) - 60) / 245)
     mkt_days = {"TOPIX3日で-3%以下": int((m_ret3.iloc[60:] <= -3).sum()),
                 "TOPIXのRSI(2)<10": int((m_rsi2.iloc[60:] < 10).sum()),
-                "投げ売りの広がり15%以上": int((breadth.iloc[60:] >= 15).sum())}
+                "投げ売りの広がり15%以上": int((breadth.iloc[60:] >= 15).sum()),
+                "40日線基準の広がり15%以上": int((breadth40.iloc[60:] >= 15).sum()),
+                "40日線-15%以下が10%以上": int((breadth40_15.iloc[60:] >= 10).sum())}
     log("市場の条件を満たした日数（年あたり）:", {k: round(x / years, 1) for k, x in mkt_days.items()})
 
     # 比較の基準：同じ期間に「どの銘柄でも翌日寄りで買って20日後の終値で売った」平均
@@ -254,8 +309,9 @@ def main():
                         recent.append({"code": tk.replace(SUFFIX, "") if SUFFIX else tk,
                                        "date": a["idx"][t].strftime("%Y-%m-%d"), "ext": round(float(ext[t]), 1)})
                     continue
-                trades.append(res)
                 d = a["idx"][t]
+                res["_d"], res["_x"] = d, float(a["ext25"][t])
+                trades.append(res)
                 sig_dates.add(d)
                 up = bool(mkt_up.asof(d)) if len(mkt_up) else False
                 by_mkt["up" if up else "down"].append(res)
@@ -268,6 +324,8 @@ def main():
                      "byMarket": {"TOPIXが200日線の上": summarize(by_mkt["up"]), "TOPIXが200日線の下": summarize(by_mkt["down"])},
                      "byPeriod": {k: summarize(x) for k, x in sorted(by_period.items())},
                      "byDepth": {k: summarize(x) for k, x in sorted(by_depth.items())}}
+        if vk in ROBUST:
+            out_v[vk]["robust"] = robustness(trades, mc.index)
         g = out_v[vk]["all"]
         log(f"{v['label']}: {g.get('trades')}回（月{g.get('perMonth')}回・年{g.get('signalDaysPerYear')}日） 勝率{g.get('win')}% 平均{g.get('avg')}% PF{g.get('pf')} 平均{g.get('days')}日")
 
