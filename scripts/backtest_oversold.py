@@ -72,6 +72,13 @@ VARIANTS = {
     "wb40_e40":  {"label": "全銘柄の15%以上が40日線-10%以下（投げ売りの広がり）＋本銘柄も40日線乖離-10%以下・40日線で売り", "breadth40": 15, "ext40": -10, "stop": 0.08, "exit": "ma40", "hold": 20},
     "wb25_e40":  {"label": "投げ売りの広がり（25日線基準15%以上）＋40日線乖離-10%以下・40日線で売り", "breadth": 15, "ext40": -10, "stop": 0.08, "exit": "ma40", "hold": 20},
     "wb40_e40_15": {"label": "全銘柄の10%以上が40日線-15%以下＋本銘柄も40日線乖離-15%以下・40日線で売り", "breadth40_15": 10, "ext40": -15, "stop": 0.08, "exit": "ma40", "hold": 20},
+    # ---- 10日線乖離（短期） ----
+    "e10_7":     {"label": "10日線乖離-7%以下・10日線で売り・損切り-8%・最長10日", "ext10": -7, "stop": 0.08, "exit": "ma10", "hold": 10},
+    "e10_10":    {"label": "10日線乖離-10%以下・10日線で売り・損切り-8%・最長10日", "ext10": -10, "stop": 0.08, "exit": "ma10", "hold": 10},
+    "e10_7_200": {"label": "10日線乖離-7%以下＋200日線の上・10日線で売り", "ext10": -7, "above200": True, "stop": 0.08, "exit": "ma10", "hold": 10},
+    "wb10_e10":  {"label": "全銘柄の20%以上が10日線-7%以下（投げ売りの広がり）＋本銘柄も10日線乖離-7%以下・10日線で売り", "breadth10": 20, "ext10": -7, "stop": 0.08, "exit": "ma10", "hold": 10},
+    "wb25_e10":  {"label": "投げ売りの広がり（25日線基準15%以上）＋10日線乖離-7%以下・10日線で売り", "breadth": 15, "ext10": -7, "stop": 0.08, "exit": "ma10", "hold": 10},
+    "wb25_x10":  {"label": "本命ルール（投げ売りの広がり＋25日線乖離-10%以下）で買い、売りは10日線（早めの利確）", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "ma10", "hold": 10},
 }
 
 
@@ -88,7 +95,7 @@ def prepare(df: pd.DataFrame) -> dict | None:
     d = c.diff()
     upv = v.where(d > 0, 0).rolling(50).sum()
     dnv = v.where(d < 0, 0).rolling(50).sum()
-    ma5, ma20, ma25, ma40, ma200 = (c.rolling(n).mean() for n in (5, 20, 25, 40, 200))
+    ma5, ma10, ma20, ma25, ma40, ma200 = (c.rolling(n).mean() for n in (5, 10, 20, 25, 40, 200))
     sd20 = c.rolling(20).std()
     dlt = c.diff()
     gain, loss = dlt.clip(lower=0), (-dlt).clip(lower=0)
@@ -99,6 +106,7 @@ def prepare(df: pd.DataFrame) -> dict | None:
     return {
         "ma5": ma5.to_numpy(float), "ma20": ma20.to_numpy(float), "ma25": ma25.to_numpy(float),
         "ma40": ma40.to_numpy(float), "ext40": ((c / ma40 - 1) * 100).to_numpy(float),
+        "ma10": ma10.to_numpy(float), "ext10": ((c / ma10 - 1) * 100).to_numpy(float),
         "ma200": ma200.to_numpy(float), "rsi2": rsi2.to_numpy(float),
         "ext25": ((c / ma25 - 1) * 100).to_numpy(float), "z20": ((c - ma20) / sd20).to_numpy(float),
         "is_down3": down3.to_numpy(bool), "ret3": ((c / c.shift(3) - 1) * 100).to_numpy(float),
@@ -154,6 +162,10 @@ def signal(a: dict, t: int, v: dict) -> bool:
     if "ext25" in v and not (a["ext25"][t] <= v["ext25"]):
         return False
     if "ext40" in v and not (a["ext40"][t] <= v["ext40"]):
+        return False
+    if "ext10" in v and not (a["ext10"][t] <= v["ext10"]):
+        return False
+    if "breadth10" in v and not (a["breadth10"][t] >= v["breadth10"]):
         return False
     if "breadth40" in v and not (a["breadth40"][t] >= v["breadth40"]):
         return False
@@ -260,18 +272,22 @@ def main():
     n40 = E40.notna().sum(axis=1).replace(0, np.nan)
     breadth40 = ((E40 <= -10).sum(axis=1) / n40 * 100).fillna(0)
     breadth40_15 = ((E40 <= -15).sum(axis=1) / n40 * 100).fillna(0)
+    E10 = pd.DataFrame({tk: pd.Series(a["ext10"], index=a["idx"]) for tk, a in A.items()})
+    breadth10 = ((E10 <= -7).sum(axis=1) / E10.notna().sum(axis=1).replace(0, np.nan) * 100).fillna(0)
     for a in A.values():
         a["m_ret3"] = m_ret3.reindex(a["idx"]).to_numpy(float)
         a["m_rsi2"] = m_rsi2.reindex(a["idx"]).to_numpy(float)
         a["breadth"] = breadth.reindex(a["idx"]).to_numpy(float)
         a["breadth40"] = breadth40.reindex(a["idx"]).to_numpy(float)
         a["breadth40_15"] = breadth40_15.reindex(a["idx"]).to_numpy(float)
+        a["breadth10"] = breadth10.reindex(a["idx"]).to_numpy(float)
     years = max(1e-9, (len(mc) - 60) / 245)
     mkt_days = {"TOPIX3日で-3%以下": int((m_ret3.iloc[60:] <= -3).sum()),
                 "TOPIXのRSI(2)<10": int((m_rsi2.iloc[60:] < 10).sum()),
                 "投げ売りの広がり15%以上": int((breadth.iloc[60:] >= 15).sum()),
                 "40日線基準の広がり15%以上": int((breadth40.iloc[60:] >= 15).sum()),
-                "40日線-15%以下が10%以上": int((breadth40_15.iloc[60:] >= 10).sum())}
+                "40日線-15%以下が10%以上": int((breadth40_15.iloc[60:] >= 10).sum()),
+                "10日線-7%以下が20%以上": int((breadth10.iloc[60:] >= 20).sum())}
     log("市場の条件を満たした日数（年あたり）:", {k: round(x / years, 1) for k, x in mkt_days.items()})
 
     # 比較の基準：同じ期間に「どの銘柄でも翌日寄りで買って20日後の終値で売った」平均
