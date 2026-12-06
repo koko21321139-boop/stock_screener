@@ -31,6 +31,8 @@ jobs:
           git add data/backtest.json
           git diff --cached --quiet && echo "変更なし" && exit 0
           git commit -m "バックテスト結果（$(TZ=Asia/Tokyo date +%F)）"
+          # 結果以外の変更（銘柄一覧の自動更新など）は捨てる。残っていると同期（pull --rebase）が失敗するため
+          git reset --hard HEAD
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && exit 0
             git rebase --abort 2>/dev/null || true
