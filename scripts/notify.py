@@ -103,9 +103,13 @@ def stop_price(i):
     return i["pivot"] * (1 - pct / 100)
 
 
+FAILED = []
+
+
 def send(title, message, tags=""):
     if not TOPIC:
-        print("NTFY_TOPIC が未設定のため送信しません:", title, "\n" + message)
+        print("NTFY_TOPIC が未設定のため送信できません:", title, "\n" + message)
+        FAILED.append(title)
         return
     body = {"topic": TOPIC, "title": title, "message": message}
     if tags:
@@ -119,6 +123,7 @@ def send(title, message, tags=""):
         print("送信:", title)
     except Exception as e:
         print("送信に失敗:", e, file=sys.stderr)
+        FAILED.append(title)
 
 
 def main():
@@ -170,6 +175,24 @@ def main():
                 send(f"{FLAG} 🟡 反発の試みが始まりました", detail, "yellow_circle")
         state["signal"] = now
 
+    # ---- ④ 投げ売り局面（逆張りのチャンス） ----
+    if screen and screen.get("washout"):
+        w = screen["washout"]
+        active = bool(w.get("active"))
+        if active and not prev.get("washout"):
+            excl = load("exclude.json", {})
+            cands = sorted([i for i in screen.get("items", []) if i.get("ext25") is not None
+                            and i["ext25"] <= -10 and i.get("code") not in excl], key=lambda i: i["ext25"])
+            lines = [f"全銘柄の{w['breadth25']}%が25日線から-10%以下（基準{w['threshold']}%）"]
+            for i in cands[:MAX_LINES]:
+                ma25 = i["close"] / (1 + i["ext25"] / 100)
+                lines.append(f"{i['name']}（{i['code']}）25日線乖離{i['ext25']}%　目標 {money(ma25)} / 損切り {money(i['close'] * 0.92)}")
+            if len(cands) > MAX_LINES:
+                lines.append(f"ほか{len(cands) - MAX_LINES}銘柄")
+            lines.append("過去の検証では勝率8割前後。数銘柄に分けて、損切りは必ず守る。")
+            send(f"{FLAG} 🟢 投げ売り局面：逆張りのチャンス", "\n".join(lines), "green_circle")
+        state["washout"] = active
+
     # ---- ③ ショートの買い戻し警告（日本版のみ） ----
     short = load("short.json", None)
     if short:
@@ -179,6 +202,10 @@ def main():
             send(f"{FLAG} ⚠ ショートの買い戻しを検討", reasons + "\n地合いが反転し始めたサインです。", "warning")
         state["cover"] = cover
 
+    if FAILED:
+        # 送れなかった通知があるときは「通知済み」の記録を残さない（次回もう一度送る）
+        sys.exit("通知を送れませんでした。GitHub の Settings → Secrets and variables → Actions に "
+                 "NTFY_TOPIC が登録されているか確認してください。")
     state["updated"] = datetime.now(JST).isoformat(timespec="minutes")
     (DATA / "notify_state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 

@@ -23,6 +23,8 @@ UNIVERSE = os.environ.get("UNIVERSE") or "prime"
 MIN_TURNOVER = float(os.environ.get("MIN_TURNOVER") or 1e8)
 FUND_DAYS = int(os.environ.get("FUND_DAYS") or 7)
 MARKET_ETF = "1306.T"   # TOPIX 連動 ETF（地合いの判定に使う）
+WASHOUT_EXT25 = -10     # 投げ売りの判定：25日線から -10% 以下に離れた銘柄を数える
+WASHOUT_BREADTH = 15    # その割合（%）がこれ以上なら「投げ売り局面」（バックテストで逆張りの成績が良かった条件）
 
 JPX_PAGE = "https://www.jpx.co.jp/markets/statistics-equities/misc/01.html"
 JPX_XLS = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
@@ -307,6 +309,8 @@ def evaluate(df, bench=None):
     fromHigh = (last / hi52 - 1) * 100
     # 50日線からの乖離（ミネルヴィニは伸びきった所での買いを戒める）
     ext50 = (last / ma50.iloc[-1] - 1) * 100
+    ma25 = c.rolling(25).mean()
+    ext25 = (last / ma25.iloc[-1] - 1) * 100   # 25日線からの乖離（投げ売り局面の逆張りに使う）
     # RS ライン（指数に対する相対株価）が 52 週高値圏か。株価より先に高値なら「先行」
     rs_high = rs_lead = None
     if bench is not None:
@@ -336,7 +340,7 @@ def evaluate(df, bench=None):
         "rets": period_returns(c),
         "tt": tt, "rsRaw": rs_raw(c),
         "fromHigh": fromHigh, "fromLow": (last / lo52 - 1) * 100,
-        "ext50": ext50, "extended": bool(ext50 >= 25), "rsLineHigh": rs_high, "rsLead": rs_lead,
+        "ext50": ext50, "ext25": ext25, "extended": bool(ext50 >= 25), "rsLineHigh": rs_high, "rsLead": rs_lead,
         "ud": ud, "tight": tight, "pocket": pocket, "atrPct": atr_pct, "stopPct": stop_pct,
         "volRatio": v.iloc[-1] / vol50 if vol50 else None, "dryUp": vol10 / vol50 if vol50 else None,
         "turnover": turnover, "con": con,
@@ -385,6 +389,25 @@ def count_distribution(c, v, days=25, reset=0.05):
             if later.empty or later.max() < c25.iloc[k] * (1 + reset):
                 n += 1
     return n
+
+
+def washout(prices, codes, days=20):
+    """投げ売りの広がり：25日線から -10% 以下に離れた銘柄の割合（%）。直近 days 日分の推移も返す。
+    売買代金で絞らず、株価が取れた全銘柄で数える（バックテストと同じ数え方）。"""
+    cols = {}
+    for c in codes:
+        df = prices.get(f"{c}.T")
+        if df is None or len(df) < 30:
+            continue
+        cl = df["Close"]
+        cols[c] = (cl / cl.rolling(25).mean() - 1).iloc[-days:] * 100
+    if not cols:
+        return None
+    E = pd.DataFrame(cols)
+    br = ((E <= WASHOUT_EXT25).sum(axis=1) / E.notna().sum(axis=1).replace(0, np.nan) * 100).fillna(0)
+    now = float(br.iloc[-1])
+    return {"breadth25": r(now), "threshold": WASHOUT_BREADTH, "active": bool(now >= WASHOUT_BREADTH),
+            "history": [[pd.Timestamp(d).date().isoformat(), r(x)] for d, x in br.items()]}
 
 
 def spark(series):
@@ -541,7 +564,7 @@ def run(prices=None, fundamentals_fn=None):
               "fromHigh": r(e["fromHigh"]), "fromLow": r(e["fromLow"]), "volRatio": r(e["volRatio"], 2),
               "dryUp": r(e["dryUp"], 2), "turnover": r(e["turnover"] / 1e8, 1),
               "vcp": e["vcp"], "breakout": e["breakout"], "newHigh": e["newHigh"],
-              "ext50": r(e["ext50"]), "extended": e["extended"], "rsLineHigh": e["rsLineHigh"], "rsLead": e["rsLead"],
+              "ext50": r(e["ext50"]), "ext25": r(e["ext25"]), "extended": e["extended"], "rsLineHigh": e["rsLineHigh"], "rsLead": e["rsLead"],
               "ud": r(e["ud"], 2), "tight": e["tight"], "pocket": e["pocket"],
               "atrPct": r(e["atrPct"], 1), "stopPct": r(e["stopPct"], 1),
               "pivot": r(e["pivot"], 1), "toPivot": r(e["toPivot"], 1), "con": [r(x) for x in e["con"]]}
@@ -564,7 +587,8 @@ def run(prices=None, fundamentals_fn=None):
 
     out = {"asof": asof, "updated": dt.datetime.now(JST).isoformat(timespec="minutes"), "universe": UNIVERSE,
            "count": len(items), "minTurnover": MIN_TURNOVER, "ttLabels": TT_LABELS,
-           "market": market_state(prices.get(MARKET_ETF)), "sectors": sector_table(evals, u["stocks"]), "prevPass": sorted(prev_pass), "items": items,
+           "market": market_state(prices.get(MARKET_ETF)), "washout": washout(prices, codes),
+           "sectors": sector_table(evals, u["stocks"]), "prevPass": sorted(prev_pass), "items": items,
            "perf": safe_perf({c: prices[f"{c}.T"] for c in evals}, bench)}
     save(DATA / "screen.json", out)
 
