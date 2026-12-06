@@ -1,234 +1,3670 @@
 {
- "updated": "2026-12-05T17:02+09:00",
+ "updated": "2026-12-06T09:43+09:00",
  "from": "2024-12-24",
- "to": "2026-08-12",
- "dates": 80,
- "universe": 1539,
+ "to": "2026-05-18",
+ "dates": 68,
+ "universe": 1540,
+ "market": "1306.T",
  "rules": {
   "entry": "ピボットで買い（すでに超えていれば翌日寄り付き、手前なら10日以内に超えたら）",
-  "stop": "ATRの2倍（3〜8%）",
-  "target": "+20%",
-  "hold": "最長63営業日",
   "note": "業績は一律5点・決算前除外なし。手数料・スリッページ考慮なし。今の構成銘柄で計算。"
+ },
+ "variants": {
+  "base": {
+   "label": "基本：ATR×2損切り・+20%利確・最長3か月",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 44,
+     "avg": 4.69,
+     "median": -3.37,
+     "avgWin": 17.8,
+     "avgLoss": -5.72,
+     "expR": 0.89,
+     "pf": 2.47,
+     "byExit": {
+      "stop": 56,
+      "target": 34,
+      "time": 10
+     },
+     "days": 22.4
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 47,
+     "avg": 5.96,
+     "median": -3.04,
+     "avgWin": 18.31,
+     "avgLoss": -5.01,
+     "expR": 1.2,
+     "pf": 3.25,
+     "byExit": {
+      "stop": 53,
+      "target": 40,
+      "time": 7
+     },
+     "days": 22.9
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 45,
+     "avg": 5.07,
+     "median": -3.5,
+     "avgWin": 18.3,
+     "avgLoss": -5.76,
+     "expR": 1.01,
+     "pf": 2.6,
+     "byExit": {
+      "stop": 54,
+      "target": 36,
+      "time": 10
+     },
+     "days": 23.0
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 43,
+     "avg": 4.54,
+     "median": -3.65,
+     "avgWin": 18.19,
+     "avgLoss": -5.81,
+     "expR": 0.92,
+     "pf": 2.37,
+     "byExit": {
+      "stop": 56,
+      "target": 34,
+      "time": 10
+     },
+     "days": 22.5
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 44,
+     "avg": 4.51,
+     "median": -4.16,
+     "avgWin": 18.38,
+     "avgLoss": -6.41,
+     "expR": 0.79,
+     "pf": 2.26,
+     "byExit": {
+      "stop": 55,
+      "target": 35,
+      "time": 10
+     },
+     "days": 22.3
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 44,
+     "avg": 4.64,
+     "median": -3.73,
+     "avgWin": 18.14,
+     "avgLoss": -6.04,
+     "expR": 0.91,
+     "pf": 2.38,
+     "byExit": {
+      "stop": 55,
+      "target": 35,
+      "time": 10
+     },
+     "days": 23.0
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 45,
+     "avg": 5.0,
+     "median": -3.52,
+     "avgWin": 18.28,
+     "avgLoss": -5.76,
+     "expR": 1.01,
+     "pf": 2.57,
+     "byExit": {
+      "stop": 55,
+      "target": 36,
+      "time": 9
+     },
+     "days": 23.1
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 46,
+     "avg": 5.54,
+     "median": -3.3,
+     "avgWin": 18.59,
+     "avgLoss": -5.49,
+     "expR": 1.1,
+     "pf": 2.86,
+     "byExit": {
+      "stop": 54,
+      "target": 37,
+      "time": 9
+     },
+     "days": 23.0
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 46,
+     "avg": 5.5,
+     "median": -3.16,
+     "avgWin": 18.13,
+     "avgLoss": -5.22,
+     "expR": 1.19,
+     "pf": 2.95,
+     "byExit": {
+      "stop": 53,
+      "target": 36,
+      "time": 10
+     },
+     "days": 23.4
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 41,
+     "avg": 4.03,
+     "median": -3.9,
+     "avgWin": 18.05,
+     "avgLoss": -5.54,
+     "expR": 0.77,
+     "pf": 2.22,
+     "byExit": {
+      "stop": 59,
+      "target": 32,
+      "time": 9
+     },
+     "days": 21.2
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 55,
+     "avg": 6.55,
+     "median": 7.02,
+     "avgWin": 17.27,
+     "avgLoss": -6.39,
+     "expR": 1.2,
+     "pf": 3.27,
+     "byExit": {
+      "stop": 45,
+      "target": 42,
+      "time": 13
+     },
+     "days": 25.6
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -5.42,
+      "median": -4.26,
+      "avgWin": null,
+      "avgLoss": -5.42,
+      "expR": -1.01,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 7.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 16,
+      "avg": -1.22,
+      "median": -4.04,
+      "avgWin": 18.13,
+      "avgLoss": -4.85,
+      "expR": -0.4,
+      "pf": 0.7,
+      "byExit": {
+       "stop": 84,
+       "target": 13,
+       "time": 3
+      },
+      "days": 16.3
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 8,
+      "avg": -3.02,
+      "median": -4.34,
+      "avgWin": 18.74,
+      "avgLoss": -4.99,
+      "expR": -0.7,
+      "pf": 0.34,
+      "byExit": {
+       "stop": 92,
+       "target": 7,
+       "time": 1
+      },
+      "days": 12.7
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 39,
+      "avg": 3.55,
+      "median": -3.46,
+      "avgWin": 17.4,
+      "avgLoss": -5.46,
+      "expR": 0.66,
+      "pf": 2.07,
+      "byExit": {
+       "stop": 61,
+       "target": 30,
+       "time": 10
+      },
+      "days": 21.7
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 41,
+      "avg": 3.77,
+      "median": -3.75,
+      "avgWin": 17.16,
+      "avgLoss": -5.71,
+      "expR": 0.78,
+      "pf": 2.13,
+      "byExit": {
+       "stop": 58,
+       "target": 28,
+       "time": 14
+      },
+      "days": 25.5
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 41,
+      "avg": 3.66,
+      "median": -3.74,
+      "avgWin": 17.1,
+      "avgLoss": -5.78,
+      "expR": 0.78,
+      "pf": 2.08,
+      "byExit": {
+       "stop": 58,
+       "target": 28,
+       "time": 14
+      },
+      "days": 25.6
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 55,
+      "avg": 7.25,
+      "median": 5.68,
+      "avgWin": 17.1,
+      "avgLoss": -5.0,
+      "expR": 1.4,
+      "pf": 4.25,
+      "byExit": {
+       "stop": 45,
+       "target": 39,
+       "time": 16
+      },
+      "days": 28.4
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 53,
+      "avg": 7.2,
+      "median": 4.43,
+      "avgWin": 18.15,
+      "avgLoss": -5.05,
+      "expR": 1.44,
+      "pf": 4.02,
+      "byExit": {
+       "stop": 46,
+       "target": 42,
+       "time": 12
+      },
+      "days": 27.2
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 51,
+      "avg": 6.68,
+      "median": 2.48,
+      "avgWin": 17.85,
+      "avgLoss": -5.09,
+      "expR": 1.38,
+      "pf": 3.69,
+      "byExit": {
+       "stop": 48,
+       "target": 40,
+       "time": 12
+      },
+      "days": 27.1
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 38,
+      "avg": 3.23,
+      "median": -4.94,
+      "avgWin": 19.77,
+      "avgLoss": -6.8,
+      "expR": 0.58,
+      "pf": 1.76,
+      "byExit": {
+       "stop": 62,
+       "target": 36,
+       "time": 2
+      },
+      "days": 15.7
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 36,
+      "avg": 2.95,
+      "median": -5.06,
+      "avgWin": 19.78,
+      "avgLoss": -6.66,
+      "expR": 0.55,
+      "pf": 1.69,
+      "byExit": {
+       "stop": 63,
+       "target": 33,
+       "time": 3
+      },
+      "days": 14.3
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 34,
+      "avg": 2.33,
+      "median": -5.13,
+      "avgWin": 19.82,
+      "avgLoss": -6.59,
+      "expR": 0.4,
+      "pf": 1.53,
+      "byExit": {
+       "stop": 66,
+       "target": 31,
+       "time": 3
+      },
+      "days": 14.2
+     }
+    }
+   }
+  },
+  "short1m": {
+   "label": "短期：ATR×2損切り・+10%利確・最長1か月",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 49,
+     "avg": 1.63,
+     "median": -0.34,
+     "avgWin": 8.29,
+     "avgLoss": -4.84,
+     "expR": 0.3,
+     "pf": 1.66,
+     "byExit": {
+      "stop": 43,
+      "target": 32,
+      "time": 25
+     },
+     "days": 10.6
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 44,
+     "avg": 1.69,
+     "median": -1.89,
+     "avgWin": 9.24,
+     "avgLoss": -4.27,
+     "expR": 0.35,
+     "pf": 1.71,
+     "byExit": {
+      "stop": 44,
+      "target": 35,
+      "time": 21
+     },
+     "days": 10.8
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 53,
+     "avg": 2.12,
+     "median": 1.75,
+     "avgWin": 8.63,
+     "avgLoss": -5.35,
+     "expR": 0.43,
+     "pf": 1.85,
+     "byExit": {
+      "stop": 42,
+      "target": 38,
+      "time": 20
+     },
+     "days": 10.6
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 52,
+     "avg": 1.79,
+     "median": 0.92,
+     "avgWin": 8.55,
+     "avgLoss": -5.44,
+     "expR": 0.37,
+     "pf": 1.68,
+     "byExit": {
+      "stop": 44,
+      "target": 36,
+      "time": 20
+     },
+     "days": 10.5
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 53,
+     "avg": 1.66,
+     "median": 1.07,
+     "avgWin": 8.44,
+     "avgLoss": -5.87,
+     "expR": 0.29,
+     "pf": 1.6,
+     "byExit": {
+      "stop": 41,
+      "target": 36,
+      "time": 22
+     },
+     "days": 10.6
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 53,
+     "avg": 1.84,
+     "median": 1.29,
+     "avgWin": 8.49,
+     "avgLoss": -5.61,
+     "expR": 0.36,
+     "pf": 1.7,
+     "byExit": {
+      "stop": 42,
+      "target": 37,
+      "time": 21
+     },
+     "days": 10.5
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 53,
+     "avg": 2.13,
+     "median": 1.55,
+     "avgWin": 8.7,
+     "avgLoss": -5.38,
+     "expR": 0.44,
+     "pf": 1.85,
+     "byExit": {
+      "stop": 42,
+      "target": 38,
+      "time": 20
+     },
+     "days": 10.5
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 55,
+     "avg": 2.56,
+     "median": 3.14,
+     "avgWin": 8.85,
+     "avgLoss": -5.15,
+     "expR": 0.52,
+     "pf": 2.1,
+     "byExit": {
+      "stop": 41,
+      "target": 40,
+      "time": 19
+     },
+     "days": 10.7
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 53,
+     "avg": 2.33,
+     "median": 1.92,
+     "avgWin": 8.64,
+     "avgLoss": -4.83,
+     "expR": 0.52,
+     "pf": 2.03,
+     "byExit": {
+      "stop": 43,
+      "target": 37,
+      "time": 20
+     },
+     "days": 10.7
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 45,
+     "avg": 0.94,
+     "median": -2.53,
+     "avgWin": 8.19,
+     "avgLoss": -4.89,
+     "expR": 0.19,
+     "pf": 1.35,
+     "byExit": {
+      "stop": 47,
+      "target": 28,
+      "time": 25
+     },
+     "days": 10.2
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 62,
+     "avg": 3.53,
+     "median": 4.49,
+     "avgWin": 8.49,
+     "avgLoss": -4.66,
+     "expR": 0.63,
+     "pf": 3.01,
+     "byExit": {
+      "target": 45,
+      "stop": 30,
+      "time": 25
+     },
+     "days": 11.8
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -5.42,
+      "median": -4.26,
+      "avgWin": null,
+      "avgLoss": -5.42,
+      "expR": -1.01,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 7.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 29,
+      "avg": -0.55,
+      "median": -3.78,
+      "avgWin": 9.13,
+      "avgLoss": -4.5,
+      "expR": -0.16,
+      "pf": 0.83,
+      "byExit": {
+       "stop": 66,
+       "target": 18,
+       "time": 16
+      },
+      "days": 9.8
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 21,
+      "avg": -1.85,
+      "median": -4.02,
+      "avgWin": 8.99,
+      "avgLoss": -4.81,
+      "expR": -0.39,
+      "pf": 0.51,
+      "byExit": {
+       "stop": 76,
+       "target": 13,
+       "time": 11
+      },
+      "days": 8.1
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 45,
+      "avg": 0.85,
+      "median": -3.0,
+      "avgWin": 7.57,
+      "avgLoss": -4.66,
+      "expR": 0.15,
+      "pf": 1.33,
+      "byExit": {
+       "stop": 49,
+       "time": 27,
+       "target": 24
+      },
+      "days": 10.6
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 46,
+      "avg": 0.91,
+      "median": -1.47,
+      "avgWin": 7.84,
+      "avgLoss": -4.95,
+      "expR": 0.18,
+      "pf": 1.34,
+      "byExit": {
+       "stop": 46,
+       "time": 27,
+       "target": 27
+      },
+      "days": 11.7
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 46,
+      "avg": 0.66,
+      "median": -1.77,
+      "avgWin": 7.53,
+      "avgLoss": -5.16,
+      "expR": 0.15,
+      "pf": 1.24,
+      "byExit": {
+       "stop": 47,
+       "time": 28,
+       "target": 25
+      },
+      "days": 11.8
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 54,
+      "avg": 2.24,
+      "median": 1.31,
+      "avgWin": 7.6,
+      "avgLoss": -4.07,
+      "expR": 0.45,
+      "pf": 2.2,
+      "byExit": {
+       "time": 35,
+       "stop": 34,
+       "target": 31
+      },
+      "days": 12.7
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 60,
+      "avg": 3.04,
+      "median": 3.65,
+      "avgWin": 8.05,
+      "avgLoss": -4.63,
+      "expR": 0.63,
+      "pf": 2.66,
+      "byExit": {
+       "target": 38,
+       "stop": 34,
+       "time": 27
+      },
+      "days": 12.1
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 59,
+      "avg": 2.78,
+      "median": 3.29,
+      "avgWin": 7.96,
+      "avgLoss": -4.64,
+      "expR": 0.58,
+      "pf": 2.46,
+      "byExit": {
+       "target": 36,
+       "stop": 36,
+       "time": 28
+      },
+      "days": 12.1
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 51,
+      "avg": 2.21,
+      "median": 5.26,
+      "avgWin": 10.18,
+      "avgLoss": -6.05,
+      "expR": 0.38,
+      "pf": 1.75,
+      "byExit": {
+       "target": 47,
+       "stop": 43,
+       "time": 9
+      },
+      "days": 7.8
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 49,
+      "avg": 1.78,
+      "median": -3.01,
+      "avgWin": 10.38,
+      "avgLoss": -6.62,
+      "expR": 0.35,
+      "pf": 1.53,
+      "byExit": {
+       "stop": 50,
+       "target": 47,
+       "time": 3
+      },
+      "days": 7.2
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 46,
+      "avg": 1.27,
+      "median": -3.68,
+      "avgWin": 10.26,
+      "avgLoss": -6.49,
+      "expR": 0.24,
+      "pf": 1.37,
+      "byExit": {
+       "stop": 52,
+       "target": 43,
+       "time": 5
+      },
+      "days": 7.3
+     }
+    }
+   }
+  },
+  "short2m": {
+   "label": "中期：ATR×2損切り・+15%利確・最長2か月",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 50,
+     "avg": 3.74,
+     "median": -1.65,
+     "avgWin": 13.13,
+     "avgLoss": -5.56,
+     "expR": 0.72,
+     "pf": 2.34,
+     "byExit": {
+      "stop": 49,
+      "target": 36,
+      "time": 15
+     },
+     "days": 16.6
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 49,
+     "avg": 4.25,
+     "median": -2.32,
+     "avgWin": 13.98,
+     "avgLoss": -4.92,
+     "expR": 0.88,
+     "pf": 2.68,
+     "byExit": {
+      "stop": 50,
+      "target": 37,
+      "time": 13
+     },
+     "days": 16.7
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 50,
+     "avg": 3.8,
+     "median": -0.93,
+     "avgWin": 13.46,
+     "avgLoss": -5.68,
+     "expR": 0.77,
+     "pf": 2.33,
+     "byExit": {
+      "stop": 49,
+      "target": 38,
+      "time": 13
+     },
+     "days": 17.1
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 47,
+     "avg": 3.33,
+     "median": -3.03,
+     "avgWin": 13.4,
+     "avgLoss": -5.75,
+     "expR": 0.68,
+     "pf": 2.1,
+     "byExit": {
+      "stop": 51,
+      "target": 36,
+      "time": 13
+     },
+     "days": 16.8
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 48,
+     "avg": 3.16,
+     "median": -3.16,
+     "avgWin": 13.22,
+     "avgLoss": -6.27,
+     "expR": 0.55,
+     "pf": 1.98,
+     "byExit": {
+      "stop": 50,
+      "target": 36,
+      "time": 14
+     },
+     "days": 17.1
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 49,
+     "avg": 3.53,
+     "median": -1.62,
+     "avgWin": 13.3,
+     "avgLoss": -5.95,
+     "expR": 0.69,
+     "pf": 2.17,
+     "byExit": {
+      "stop": 50,
+      "target": 37,
+      "time": 14
+     },
+     "days": 17.1
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 48,
+     "avg": 3.47,
+     "median": -3.0,
+     "avgWin": 13.41,
+     "avgLoss": -5.68,
+     "expR": 0.72,
+     "pf": 2.17,
+     "byExit": {
+      "stop": 50,
+      "target": 37,
+      "time": 13
+     },
+     "days": 17.1
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 51,
+     "avg": 4.41,
+     "median": 2.42,
+     "avgWin": 13.89,
+     "avgLoss": -5.43,
+     "expR": 0.88,
+     "pf": 2.65,
+     "byExit": {
+      "stop": 48,
+      "target": 40,
+      "time": 12
+     },
+     "days": 16.9
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 51,
+     "avg": 4.29,
+     "median": 1.4,
+     "avgWin": 13.39,
+     "avgLoss": -5.19,
+     "expR": 0.95,
+     "pf": 2.69,
+     "byExit": {
+      "stop": 48,
+      "target": 40,
+      "time": 13
+     },
+     "days": 17.3
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 45,
+     "avg": 3.01,
+     "median": -3.04,
+     "avgWin": 13.2,
+     "avgLoss": -5.42,
+     "expR": 0.6,
+     "pf": 2.02,
+     "byExit": {
+      "stop": 53,
+      "target": 34,
+      "time": 13
+     },
+     "days": 15.6
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 62,
+     "avg": 5.77,
+     "median": 8.79,
+     "avgWin": 12.98,
+     "avgLoss": -6.11,
+     "expR": 1.05,
+     "pf": 3.5,
+     "byExit": {
+      "target": 42,
+      "stop": 38,
+      "time": 21
+     },
+     "days": 19.5
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -5.42,
+      "median": -4.26,
+      "avgWin": null,
+      "avgLoss": -5.42,
+      "expR": -1.01,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 7.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 21,
+      "avg": -0.24,
+      "median": -3.93,
+      "avgWin": 16.06,
+      "avgLoss": -4.58,
+      "expR": -0.17,
+      "pf": 0.93,
+      "byExit": {
+       "stop": 74,
+       "target": 21,
+       "time": 5
+      },
+      "days": 12.2
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 15,
+      "avg": -1.93,
+      "median": -4.08,
+      "avgWin": 13.9,
+      "avgLoss": -4.83,
+      "expR": -0.45,
+      "pf": 0.53,
+      "byExit": {
+       "stop": 82,
+       "target": 12,
+       "time": 6
+      },
+      "days": 10.1
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 44,
+      "avg": 2.3,
+      "median": -3.35,
+      "avgWin": 12.18,
+      "avgLoss": -5.35,
+      "expR": 0.43,
+      "pf": 1.76,
+      "byExit": {
+       "stop": 56,
+       "target": 25,
+       "time": 18
+      },
+      "days": 16.4
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 45,
+      "avg": 2.35,
+      "median": -3.44,
+      "avgWin": 12.18,
+      "avgLoss": -5.54,
+      "expR": 0.49,
+      "pf": 1.76,
+      "byExit": {
+       "stop": 54,
+       "target": 28,
+       "time": 18
+      },
+      "days": 19.1
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 44,
+      "avg": 2.18,
+      "median": -3.42,
+      "avgWin": 11.98,
+      "avgLoss": -5.64,
+      "expR": 0.48,
+      "pf": 1.69,
+      "byExit": {
+       "stop": 54,
+       "target": 27,
+       "time": 19
+      },
+      "days": 19.1
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 59,
+      "avg": 5.63,
+      "median": 7.04,
+      "avgWin": 12.68,
+      "avgLoss": -4.7,
+      "expR": 1.11,
+      "pf": 3.95,
+      "byExit": {
+       "target": 41,
+       "stop": 39,
+       "time": 20
+      },
+      "days": 20.7
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 57,
+      "avg": 5.41,
+      "median": 6.45,
+      "avgWin": 13.14,
+      "avgLoss": -4.97,
+      "expR": 1.1,
+      "pf": 3.55,
+      "byExit": {
+       "target": 42,
+       "stop": 41,
+       "time": 17
+      },
+      "days": 20.3
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 55,
+      "avg": 4.99,
+      "median": 4.93,
+      "avgWin": 13.06,
+      "avgLoss": -5.01,
+      "expR": 1.04,
+      "pf": 3.23,
+      "byExit": {
+       "stop": 43,
+       "target": 40,
+       "time": 17
+      },
+      "days": 20.2
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 47,
+      "avg": 3.54,
+      "median": -4.1,
+      "avgWin": 15.09,
+      "avgLoss": -6.78,
+      "expR": 0.63,
+      "pf": 1.99,
+      "byExit": {
+       "stop": 51,
+       "target": 45,
+       "time": 4
+      },
+      "days": 11.8
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 42,
+      "avg": 2.6,
+      "median": -4.52,
+      "avgWin": 15.26,
+      "avgLoss": -6.67,
+      "expR": 0.51,
+      "pf": 1.67,
+      "byExit": {
+       "stop": 57,
+       "target": 40,
+       "time": 3
+      },
+      "days": 10.4
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 39,
+      "avg": 1.93,
+      "median": -4.69,
+      "avgWin": 15.14,
+      "avgLoss": -6.59,
+      "expR": 0.35,
+      "pf": 1.48,
+      "byExit": {
+       "stop": 60,
+       "target": 36,
+       "time": 3
+      },
+      "days": 10.6
+     }
+    }
+   }
+  },
+  "wide": {
+   "label": "損切り広め：ATR×3（4〜12%）・+20%・最長3か月",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 55,
+     "avg": 5.97,
+     "median": 7.04,
+     "avgWin": 17.6,
+     "avgLoss": -8.38,
+     "expR": 0.82,
+     "pf": 2.59,
+     "byExit": {
+      "stop": 43,
+      "target": 42,
+      "time": 14
+     },
+     "days": 29.3
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 57,
+     "avg": 7.48,
+     "median": 15.41,
+     "avgWin": 18.64,
+     "avgLoss": -7.54,
+     "expR": 1.12,
+     "pf": 3.32,
+     "byExit": {
+      "target": 50,
+      "stop": 41,
+      "time": 9
+     },
+     "days": 29.4
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 57,
+     "avg": 6.54,
+     "median": 8.65,
+     "avgWin": 17.75,
+     "avgLoss": -8.28,
+     "expR": 0.87,
+     "pf": 2.83,
+     "byExit": {
+      "target": 44,
+      "stop": 41,
+      "time": 16
+     },
+     "days": 29.8
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 56,
+     "avg": 6.07,
+     "median": 7.04,
+     "avgWin": 17.61,
+     "avgLoss": -8.34,
+     "expR": 0.81,
+     "pf": 2.64,
+     "byExit": {
+      "stop": 42,
+      "target": 42,
+      "time": 16
+     },
+     "days": 29.9
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 54,
+     "avg": 5.35,
+     "median": 5.25,
+     "avgWin": 17.63,
+     "avgLoss": -9.21,
+     "expR": 0.63,
+     "pf": 2.27,
+     "byExit": {
+      "stop": 44,
+      "target": 41,
+      "time": 16
+     },
+     "days": 28.9
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 56,
+     "avg": 5.91,
+     "median": 6.95,
+     "avgWin": 17.65,
+     "avgLoss": -8.77,
+     "expR": 0.76,
+     "pf": 2.52,
+     "byExit": {
+      "target": 42,
+      "stop": 42,
+      "time": 16
+     },
+     "days": 29.6
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 58,
+     "avg": 6.71,
+     "median": 9.73,
+     "avgWin": 17.65,
+     "avgLoss": -8.36,
+     "expR": 0.91,
+     "pf": 2.91,
+     "byExit": {
+      "target": 44,
+      "stop": 40,
+      "time": 16
+     },
+     "days": 30.3
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 58,
+     "avg": 7.2,
+     "median": 10.17,
+     "avgWin": 18.06,
+     "avgLoss": -7.77,
+     "expR": 0.95,
+     "pf": 3.2,
+     "byExit": {
+      "target": 45,
+      "stop": 40,
+      "time": 15
+     },
+     "days": 29.8
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 58,
+     "avg": 7.28,
+     "median": 10.85,
+     "avgWin": 17.72,
+     "avgLoss": -7.41,
+     "expR": 1.04,
+     "pf": 3.36,
+     "byExit": {
+      "target": 45,
+      "stop": 39,
+      "time": 16
+     },
+     "days": 30.3
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 51,
+     "avg": 5.05,
+     "median": 3.28,
+     "avgWin": 17.5,
+     "avgLoss": -8.1,
+     "expR": 0.71,
+     "pf": 2.28,
+     "byExit": {
+      "stop": 47,
+      "target": 39,
+      "time": 15
+     },
+     "days": 28.6
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 66,
+     "avg": 8.55,
+     "median": 20.0,
+     "avgWin": 17.81,
+     "avgLoss": -9.47,
+     "expR": 1.1,
+     "pf": 3.66,
+     "byExit": {
+      "target": 53,
+      "stop": 34,
+      "time": 13
+     },
+     "days": 31.1
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -7.97,
+      "median": -6.39,
+      "avgWin": null,
+      "avgLoss": -7.97,
+      "expR": -1.0,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 10.0
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 21,
+      "avg": -1.64,
+      "median": -6.06,
+      "avgWin": 18.6,
+      "avgLoss": -7.03,
+      "expR": -0.28,
+      "pf": 0.71,
+      "byExit": {
+       "stop": 79,
+       "target": 18,
+       "time": 3
+      },
+      "days": 22.3
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 14,
+      "avg": -3.65,
+      "median": -6.31,
+      "avgWin": 18.44,
+      "avgLoss": -7.33,
+      "expR": -0.58,
+      "pf": 0.42,
+      "byExit": {
+       "stop": 86,
+       "target": 12,
+       "time": 2
+      },
+      "days": 21.4
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 51,
+      "avg": 4.82,
+      "median": 4.68,
+      "avgWin": 17.42,
+      "avgLoss": -8.13,
+      "expR": 0.68,
+      "pf": 2.2,
+      "byExit": {
+       "stop": 49,
+       "target": 38,
+       "time": 13
+      },
+      "days": 28.4
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 51,
+      "avg": 4.43,
+      "median": 2.09,
+      "avgWin": 16.42,
+      "avgLoss": -8.17,
+      "expR": 0.61,
+      "pf": 2.11,
+      "byExit": {
+       "stop": 46,
+       "target": 33,
+       "time": 21
+      },
+      "days": 32.2
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 52,
+      "avg": 4.6,
+      "median": 3.08,
+      "avgWin": 16.27,
+      "avgLoss": -8.17,
+      "expR": 0.64,
+      "pf": 2.18,
+      "byExit": {
+       "stop": 45,
+       "target": 33,
+       "time": 22
+      },
+      "days": 33.1
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 68,
+      "avg": 9.35,
+      "median": 16.82,
+      "avgWin": 17.08,
+      "avgLoss": -6.75,
+      "expR": 1.25,
+      "pf": 5.27,
+      "byExit": {
+       "target": 49,
+       "stop": 28,
+       "time": 23
+      },
+      "days": 37.3
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 66,
+      "avg": 9.28,
+      "median": 20.0,
+      "avgWin": 17.64,
+      "avgLoss": -7.07,
+      "expR": 1.24,
+      "pf": 4.87,
+      "byExit": {
+       "target": 51,
+       "stop": 31,
+       "time": 18
+      },
+      "days": 34.9
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 65,
+      "avg": 8.84,
+      "median": 15.36,
+      "avgWin": 17.38,
+      "avgLoss": -7.19,
+      "expR": 1.22,
+      "pf": 4.54,
+      "byExit": {
+       "target": 48,
+       "stop": 32,
+       "time": 20
+      },
+      "days": 35.2
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 47,
+      "avg": 3.57,
+      "median": -6.6,
+      "avgWin": 18.91,
+      "avgLoss": -10.12,
+      "expR": 0.49,
+      "pf": 1.67,
+      "byExit": {
+       "stop": 53,
+       "target": 42,
+       "time": 6
+      },
+      "days": 20.4
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 48,
+      "avg": 4.21,
+      "median": -4.98,
+      "avgWin": 19.19,
+      "avgLoss": -9.66,
+      "expR": 0.52,
+      "pf": 1.84,
+      "byExit": {
+       "stop": 51,
+       "target": 42,
+       "time": 7
+      },
+      "days": 19.9
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 45,
+      "avg": 3.42,
+      "median": -5.74,
+      "avgWin": 19.12,
+      "avgLoss": -9.47,
+      "expR": 0.39,
+      "pf": 1.66,
+      "byExit": {
+       "stop": 54,
+       "target": 39,
+       "time": 7
+      },
+      "days": 20.5
+     }
+    }
+   }
+  },
+  "fix8": {
+   "label": "損切り8%固定・+20%・最長3か月",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 60,
+     "avg": 6.58,
+     "median": 7.7,
+     "avgWin": 16.79,
+     "avgLoss": -8.54,
+     "expR": 0.82,
+     "pf": 2.91,
+     "byExit": {
+      "target": 42,
+      "stop": 38,
+      "time": 19
+     },
+     "days": 30.7
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 63,
+     "avg": 8.02,
+     "median": 15.41,
+     "avgWin": 17.36,
+     "avgLoss": -8.03,
+     "expR": 1.0,
+     "pf": 3.72,
+     "byExit": {
+      "target": 50,
+      "stop": 35,
+      "time": 15
+     },
+     "days": 31.8
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 58,
+     "avg": 6.6,
+     "median": 8.3,
+     "avgWin": 17.36,
+     "avgLoss": -8.1,
+     "expR": 0.82,
+     "pf": 2.93,
+     "byExit": {
+      "target": 43,
+      "stop": 39,
+      "time": 18
+     },
+     "days": 30.8
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 56,
+     "avg": 5.97,
+     "median": 6.24,
+     "avgWin": 17.22,
+     "avgLoss": -8.11,
+     "expR": 0.75,
+     "pf": 2.66,
+     "byExit": {
+      "stop": 42,
+      "target": 40,
+      "time": 18
+     },
+     "days": 30.6
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 53,
+     "avg": 5.34,
+     "median": 3.43,
+     "avgWin": 17.53,
+     "avgLoss": -8.15,
+     "expR": 0.67,
+     "pf": 2.38,
+     "byExit": {
+      "stop": 45,
+      "target": 39,
+      "time": 16
+     },
+     "days": 27.8
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 55,
+     "avg": 5.79,
+     "median": 5.57,
+     "avgWin": 17.32,
+     "avgLoss": -8.11,
+     "expR": 0.72,
+     "pf": 2.57,
+     "byExit": {
+      "stop": 43,
+      "target": 40,
+      "time": 17
+     },
+     "days": 29.7
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 58,
+     "avg": 6.61,
+     "median": 8.67,
+     "avgWin": 17.3,
+     "avgLoss": -8.16,
+     "expR": 0.83,
+     "pf": 2.93,
+     "byExit": {
+      "target": 43,
+      "stop": 40,
+      "time": 18
+     },
+     "days": 30.9
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 60,
+     "avg": 7.38,
+     "median": 11.54,
+     "avgWin": 17.6,
+     "avgLoss": -8.1,
+     "expR": 0.92,
+     "pf": 3.29,
+     "byExit": {
+      "target": 45,
+      "stop": 37,
+      "time": 18
+     },
+     "days": 31.8
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 62,
+     "avg": 7.56,
+     "median": 11.52,
+     "avgWin": 17.09,
+     "avgLoss": -7.98,
+     "expR": 0.95,
+     "pf": 3.49,
+     "byExit": {
+      "target": 45,
+      "stop": 34,
+      "time": 21
+     },
+     "days": 33.0
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 58,
+     "avg": 5.97,
+     "median": 6.68,
+     "avgWin": 16.41,
+     "avgLoss": -8.51,
+     "expR": 0.75,
+     "pf": 2.67,
+     "byExit": {
+      "stop": 39,
+      "target": 39,
+      "time": 22
+     },
+     "days": 31.1
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 64,
+     "avg": 8.29,
+     "median": 20.0,
+     "avgWin": 17.75,
+     "avgLoss": -8.64,
+     "expR": 1.04,
+     "pf": 3.67,
+     "byExit": {
+      "target": 51,
+      "stop": 36,
+      "time": 13
+     },
+     "days": 29.6
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -8.05,
+      "median": -8.01,
+      "avgWin": null,
+      "avgLoss": -8.05,
+      "expR": -1.01,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 10.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 21,
+      "avg": -2.68,
+      "median": -8.0,
+      "avgWin": 18.6,
+      "avgLoss": -8.36,
+      "expR": -0.34,
+      "pf": 0.59,
+      "byExit": {
+       "stop": 79,
+       "target": 18,
+       "time": 3
+      },
+      "days": 28.7
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 12,
+      "avg": -5.28,
+      "median": -8.0,
+      "avgWin": 17.17,
+      "avgLoss": -8.31,
+      "expR": -0.66,
+      "pf": 0.28,
+      "byExit": {
+       "stop": 86,
+       "target": 10,
+       "time": 5
+      },
+      "days": 27.2
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 55,
+      "avg": 4.9,
+      "median": 6.81,
+      "avgWin": 16.81,
+      "avgLoss": -9.6,
+      "expR": 0.61,
+      "pf": 2.13,
+      "byExit": {
+       "stop": 45,
+       "target": 38,
+       "time": 17
+      },
+      "days": 30.7
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 53,
+      "avg": 4.53,
+      "median": 3.7,
+      "avgWin": 16.14,
+      "avgLoss": -8.47,
+      "expR": 0.57,
+      "pf": 2.13,
+      "byExit": {
+       "stop": 45,
+       "target": 33,
+       "time": 22
+      },
+      "days": 33.3
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 53,
+      "avg": 4.57,
+      "median": 3.7,
+      "avgWin": 16.08,
+      "avgLoss": -8.41,
+      "expR": 0.57,
+      "pf": 2.16,
+      "byExit": {
+       "stop": 45,
+       "target": 33,
+       "time": 23
+      },
+      "days": 33.8
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 76,
+      "avg": 10.29,
+      "median": 16.82,
+      "avgWin": 15.82,
+      "avgLoss": -6.91,
+      "expR": 1.29,
+      "pf": 7.13,
+      "byExit": {
+       "target": 49,
+       "time": 32,
+       "stop": 19
+      },
+      "days": 40.2
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 69,
+      "avg": 9.61,
+      "median": 20.0,
+      "avgWin": 17.16,
+      "avgLoss": -7.45,
+      "expR": 1.2,
+      "pf": 5.2,
+      "byExit": {
+       "target": 51,
+       "stop": 26,
+       "time": 23
+      },
+      "days": 37.2
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 68,
+      "avg": 9.02,
+      "median": 15.12,
+      "avgWin": 16.91,
+      "avgLoss": -7.61,
+      "expR": 1.13,
+      "pf": 4.69,
+      "byExit": {
+       "target": 48,
+       "stop": 28,
+       "time": 24
+      },
+      "days": 37.5
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 47,
+      "avg": 4.47,
+      "median": -8.0,
+      "avgWin": 18.93,
+      "avgLoss": -8.44,
+      "expR": 0.56,
+      "pf": 2.0,
+      "byExit": {
+       "stop": 53,
+       "target": 42,
+       "time": 6
+      },
+      "days": 18.7
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 44,
+      "avg": 3.82,
+      "median": -8.0,
+      "avgWin": 19.07,
+      "avgLoss": -8.38,
+      "expR": 0.48,
+      "pf": 1.82,
+      "byExit": {
+       "stop": 55,
+       "target": 39,
+       "time": 7
+      },
+      "days": 18.6
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 41,
+      "avg": 2.94,
+      "median": -8.0,
+      "avgWin": 18.92,
+      "avgLoss": -8.32,
+      "expR": 0.37,
+      "pf": 1.6,
+      "byExit": {
+       "stop": 58,
+       "target": 35,
+       "time": 7
+      },
+      "days": 19.0
+     }
+    }
+   }
+  },
+  "trend": {
+   "label": "トレンド追従：ATR×2損切り・50日線割れまで保有",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 42,
+     "avg": 7.88,
+     "median": -3.0,
+     "avgWin": 25.79,
+     "avgLoss": -5.25,
+     "expR": 1.56,
+     "pf": 3.6,
+     "byExit": {
+      "ma50": 50,
+      "stop": 46,
+      "time": 3
+     },
+     "days": 35.6
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 47,
+     "avg": 9.56,
+     "median": -2.06,
+     "avgWin": 25.53,
+     "avgLoss": -4.63,
+     "expR": 2.0,
+     "pf": 4.9,
+     "byExit": {
+      "ma50": 54,
+      "stop": 43,
+      "time": 3
+     },
+     "days": 38.4
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 43,
+     "avg": 7.73,
+     "median": -3.03,
+     "avgWin": 24.75,
+     "avgLoss": -5.35,
+     "expR": 1.51,
+     "pf": 3.56,
+     "byExit": {
+      "ma50": 51,
+      "stop": 46,
+      "time": 4
+     },
+     "days": 35.2
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 41,
+     "avg": 6.73,
+     "median": -3.21,
+     "avgWin": 24.19,
+     "avgLoss": -5.37,
+     "expR": 1.33,
+     "pf": 3.12,
+     "byExit": {
+      "ma50": 49,
+      "stop": 48,
+      "time": 3
+     },
+     "days": 33.6
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 40,
+     "avg": 6.78,
+     "median": -3.77,
+     "avgWin": 25.61,
+     "avgLoss": -5.83,
+     "expR": 1.18,
+     "pf": 2.94,
+     "byExit": {
+      "ma50": 49,
+      "stop": 47,
+      "time": 4
+     },
+     "days": 33.8
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 42,
+     "avg": 7.19,
+     "median": -3.29,
+     "avgWin": 24.93,
+     "avgLoss": -5.52,
+     "expR": 1.38,
+     "pf": 3.23,
+     "byExit": {
+      "ma50": 50,
+      "stop": 47,
+      "time": 3
+     },
+     "days": 34.4
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 42,
+     "avg": 7.45,
+     "median": -3.0,
+     "avgWin": 25.15,
+     "avgLoss": -5.31,
+     "expR": 1.44,
+     "pf": 3.41,
+     "byExit": {
+      "ma50": 50,
+      "stop": 46,
+      "time": 3
+     },
+     "days": 34.8
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 46,
+     "avg": 8.68,
+     "median": -3.0,
+     "avgWin": 24.68,
+     "avgLoss": -5.16,
+     "expR": 1.69,
+     "pf": 4.14,
+     "byExit": {
+      "ma50": 51,
+      "stop": 45,
+      "time": 4
+     },
+     "days": 36.5
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 46,
+     "avg": 8.33,
+     "median": -1.97,
+     "avgWin": 23.73,
+     "avgLoss": -4.95,
+     "expR": 1.76,
+     "pf": 4.13,
+     "byExit": {
+      "ma50": 52,
+      "stop": 44,
+      "time": 3
+     },
+     "days": 36.1
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 38,
+     "avg": 7.87,
+     "median": -3.5,
+     "avgWin": 29.22,
+     "avgLoss": -5.12,
+     "expR": 1.54,
+     "pf": 3.47,
+     "byExit": {
+      "stop": 50,
+      "ma50": 46,
+      "time": 4
+     },
+     "days": 32.5
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 55,
+     "avg": 7.89,
+     "median": 1.93,
+     "avgWin": 19.17,
+     "avgLoss": -5.74,
+     "expR": 1.62,
+     "pf": 4.04,
+     "byExit": {
+      "ma50": 62,
+      "stop": 36,
+      "time": 2
+     },
+     "days": 44.3
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -5.42,
+      "median": -4.26,
+      "avgWin": null,
+      "avgLoss": -5.42,
+      "expR": -1.01,
+      "pf": 0.0,
+      "byExit": {
+       "stop": 100
+      },
+      "days": 7.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 11,
+      "avg": -1.58,
+      "median": -4.02,
+      "avgWin": 23.67,
+      "avgLoss": -4.55,
+      "expR": -0.35,
+      "pf": 0.61,
+      "byExit": {
+       "stop": 66,
+       "ma50": 34
+      },
+      "days": 19.3
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 7,
+      "avg": -3.26,
+      "median": -4.2,
+      "avgWin": 16.22,
+      "avgLoss": -4.75,
+      "expR": -0.65,
+      "pf": 0.26,
+      "byExit": {
+       "stop": 75,
+       "ma50": 25
+      },
+      "days": 13.1
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 39,
+      "avg": 4.95,
+      "median": -3.37,
+      "avgWin": 20.54,
+      "avgLoss": -5.2,
+      "expR": 1.09,
+      "pf": 2.57,
+      "byExit": {
+       "stop": 52,
+       "ma50": 45,
+       "time": 3
+      },
+      "days": 34.5
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 40,
+      "avg": 6.65,
+      "median": -3.47,
+      "avgWin": 24.77,
+      "avgLoss": -5.23,
+      "expR": 1.27,
+      "pf": 3.1,
+      "byExit": {
+       "stop": 48,
+       "ma50": 48,
+       "time": 4
+      },
+      "days": 37.6
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 39,
+      "avg": 6.22,
+      "median": -3.44,
+      "avgWin": 24.38,
+      "avgLoss": -5.29,
+      "expR": 1.22,
+      "pf": 2.92,
+      "byExit": {
+       "stop": 48,
+       "ma50": 48,
+       "time": 4
+      },
+      "days": 37.3
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 50,
+      "avg": 13.15,
+      "median": -0.04,
+      "avgWin": 30.59,
+      "avgLoss": -4.3,
+      "expR": 2.61,
+      "pf": 7.12,
+      "byExit": {
+       "ma50": 61,
+       "stop": 35,
+       "time": 4
+      },
+      "days": 44.1
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 52,
+      "avg": 11.82,
+      "median": 1.11,
+      "avgWin": 26.75,
+      "avgLoss": -4.52,
+      "expR": 2.33,
+      "pf": 6.48,
+      "byExit": {
+       "ma50": 58,
+       "stop": 37,
+       "time": 5
+      },
+      "days": 41.9
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 50,
+      "avg": 10.76,
+      "median": 0.16,
+      "avgWin": 25.84,
+      "avgLoss": -4.52,
+      "expR": 2.16,
+      "pf": 5.79,
+      "byExit": {
+       "ma50": 57,
+       "stop": 38,
+       "time": 5
+      },
+      "days": 40.4
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 38,
+      "avg": 5.19,
+      "median": -4.55,
+      "avgWin": 24.26,
+      "avgLoss": -6.36,
+      "expR": 0.88,
+      "pf": 2.31,
+      "byExit": {
+       "stop": 51,
+       "ma50": 45,
+       "time": 4
+      },
+      "days": 26.8
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 34,
+      "avg": 2.41,
+      "median": -5.01,
+      "avgWin": 19.82,
+      "avgLoss": -6.4,
+      "expR": 0.45,
+      "pf": 1.57,
+      "byExit": {
+       "stop": 58,
+       "ma50": 41,
+       "time": 1
+      },
+      "days": 22.9
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 30,
+      "avg": 1.7,
+      "median": -5.04,
+      "avgWin": 20.23,
+      "avgLoss": -6.28,
+      "expR": 0.29,
+      "pf": 1.39,
+      "byExit": {
+       "stop": 60,
+       "ma50": 39,
+       "time": 1
+      },
+      "days": 22.0
+     }
+    }
+   }
+  },
+  "trend8": {
+   "label": "トレンド追従：8%損切り・50日線割れまで保有",
+   "groups": {
+    "top3": {
+     "signals": 203,
+     "trades": 201,
+     "fillRate": 99,
+     "win": 50,
+     "avg": 9.28,
+     "median": 0.0,
+     "avgWin": 24.74,
+     "avgLoss": -6.34,
+     "expR": 1.16,
+     "pf": 3.94,
+     "byExit": {
+      "ma50": 73,
+      "stop": 23,
+      "time": 3
+     },
+     "days": 42.8
+    },
+    "top1": {
+     "signals": 68,
+     "trades": 68,
+     "fillRate": 100,
+     "win": 53,
+     "avg": 10.5,
+     "median": 4.54,
+     "avgWin": 25.12,
+     "avgLoss": -5.95,
+     "expR": 1.31,
+     "pf": 4.75,
+     "byExit": {
+      "ma50": 75,
+      "stop": 22,
+      "time": 3
+     },
+     "days": 44.8
+    },
+    "eligible": {
+     "signals": 6511,
+     "trades": 5657,
+     "fillRate": 87,
+     "win": 50,
+     "avg": 9.17,
+     "median": 0.21,
+     "avgWin": 24.32,
+     "avgLoss": -6.25,
+     "expR": 1.15,
+     "pf": 3.96,
+     "byExit": {
+      "ma50": 71,
+      "stop": 25,
+      "time": 4
+     },
+     "days": 41.6
+    },
+    "ttpass": {
+     "signals": 18145,
+     "trades": 11739,
+     "fillRate": 65,
+     "win": 48,
+     "avg": 8.07,
+     "median": -0.8,
+     "avgWin": 23.65,
+     "avgLoss": -6.2,
+     "expR": 1.01,
+     "pf": 3.49,
+     "byExit": {
+      "ma50": 70,
+      "stop": 26,
+      "time": 4
+     },
+     "days": 39.9
+    }
+   },
+   "byScore": [
+    {
+     "range": "0〜36点",
+     "signals": 1306,
+     "trades": 990,
+     "fillRate": 76,
+     "win": 45,
+     "avg": 7.85,
+     "median": -1.88,
+     "avgWin": 25.69,
+     "avgLoss": -6.65,
+     "expR": 0.98,
+     "pf": 3.14,
+     "byExit": {
+      "ma50": 63,
+      "stop": 33,
+      "time": 4
+     },
+     "days": 38.9
+    },
+    {
+     "range": "36〜41点",
+     "signals": 1321,
+     "trades": 1105,
+     "fillRate": 84,
+     "win": 48,
+     "avg": 8.2,
+     "median": -0.65,
+     "avgWin": 24.01,
+     "avgLoss": -6.31,
+     "expR": 1.03,
+     "pf": 3.5,
+     "byExit": {
+      "ma50": 69,
+      "stop": 28,
+      "time": 4
+     },
+     "days": 39.8
+    },
+    {
+     "range": "41〜45点",
+     "signals": 1301,
+     "trades": 1146,
+     "fillRate": 88,
+     "win": 49,
+     "avg": 8.7,
+     "median": -0.26,
+     "avgWin": 24.18,
+     "avgLoss": -6.2,
+     "expR": 1.09,
+     "pf": 3.75,
+     "byExit": {
+      "ma50": 71,
+      "stop": 25,
+      "time": 4
+     },
+     "days": 41.0
+    },
+    {
+     "range": "45〜51点",
+     "signals": 1283,
+     "trades": 1177,
+     "fillRate": 92,
+     "win": 54,
+     "avg": 10.25,
+     "median": 1.84,
+     "avgWin": 23.9,
+     "avgLoss": -6.02,
+     "expR": 1.28,
+     "pf": 4.73,
+     "byExit": {
+      "ma50": 75,
+      "stop": 21,
+      "time": 5
+     },
+     "days": 43.3
+    },
+    {
+     "range": "51〜100点",
+     "signals": 1300,
+     "trades": 1239,
+     "fillRate": 95,
+     "win": 55,
+     "avg": 10.49,
+     "median": 1.93,
+     "avgWin": 24.19,
+     "avgLoss": -6.08,
+     "expR": 1.31,
+     "pf": 4.81,
+     "byExit": {
+      "ma50": 76,
+      "stop": 20,
+      "time": 4
+     },
+     "days": 44.3
+    }
+   ],
+   "byMarket": {
+    "up": {
+     "signals": 150,
+     "trades": 148,
+     "fillRate": 99,
+     "win": 47,
+     "avg": 9.49,
+     "median": -0.87,
+     "avgWin": 27.49,
+     "avgLoss": -6.23,
+     "expR": 1.19,
+     "pf": 3.86,
+     "byExit": {
+      "ma50": 72,
+      "stop": 24,
+      "time": 4
+     },
+     "days": 40.2
+    },
+    "notup": {
+     "signals": 53,
+     "trades": 53,
+     "fillRate": 100,
+     "win": 60,
+     "avg": 8.68,
+     "median": 5.83,
+     "avgWin": 18.82,
+     "avgLoss": -6.77,
+     "expR": 1.09,
+     "pf": 4.24,
+     "byExit": {
+      "ma50": 77,
+      "stop": 21,
+      "time": 2
+     },
+     "days": 49.8
+    }
+   },
+   "byPeriod": {
+    "2024年後半": {
+     "top3": {
+      "signals": 3,
+      "trades": 3,
+      "fillRate": 100,
+      "win": 0,
+      "avg": -6.36,
+      "median": -6.42,
+      "avgWin": null,
+      "avgLoss": -6.36,
+      "expR": -0.8,
+      "pf": 0.0,
+      "byExit": {
+       "ma50": 67,
+       "stop": 33
+      },
+      "days": 9.7
+     },
+     "eligible": {
+      "signals": 46,
+      "trades": 38,
+      "fillRate": 83,
+      "win": 13,
+      "avg": -1.02,
+      "median": -5.3,
+      "avgWin": 30.41,
+      "avgLoss": -5.78,
+      "expR": -0.13,
+      "pf": 0.8,
+      "byExit": {
+       "ma50": 68,
+       "stop": 29,
+       "time": 3
+      },
+      "days": 28.3
+     },
+     "ttpass": {
+      "signals": 187,
+      "trades": 84,
+      "fillRate": 45,
+      "win": 10,
+      "avg": -3.45,
+      "median": -5.98,
+      "avgWin": 19.39,
+      "avgLoss": -5.86,
+      "expR": -0.43,
+      "pf": 0.35,
+      "byExit": {
+       "ma50": 68,
+       "stop": 31,
+       "time": 1
+      },
+      "days": 19.9
+     }
+    },
+    "2025年前半": {
+     "top3": {
+      "signals": 72,
+      "trades": 71,
+      "fillRate": 99,
+      "win": 45,
+      "avg": 5.02,
+      "median": -1.63,
+      "avgWin": 19.54,
+      "avgLoss": -6.89,
+      "expR": 0.63,
+      "pf": 2.33,
+      "byExit": {
+       "ma50": 72,
+       "stop": 25,
+       "time": 3
+      },
+      "days": 41.1
+     },
+     "eligible": {
+      "signals": 1728,
+      "trades": 1399,
+      "fillRate": 81,
+      "win": 45,
+      "avg": 7.05,
+      "median": -2.27,
+      "avgWin": 23.88,
+      "avgLoss": -6.55,
+      "expR": 0.88,
+      "pf": 2.95,
+      "byExit": {
+       "ma50": 70,
+       "stop": 26,
+       "time": 4
+      },
+      "days": 43.2
+     },
+     "ttpass": {
+      "signals": 4580,
+      "trades": 2593,
+      "fillRate": 57,
+      "win": 44,
+      "avg": 6.87,
+      "median": -2.11,
+      "avgWin": 23.55,
+      "avgLoss": -6.35,
+      "expR": 0.86,
+      "pf": 2.94,
+      "byExit": {
+       "ma50": 70,
+       "stop": 25,
+       "time": 5
+      },
+      "days": 43.3
+     }
+    },
+    "2025年後半": {
+     "top3": {
+      "signals": 75,
+      "trades": 74,
+      "fillRate": 99,
+      "win": 61,
+      "avg": 16.29,
+      "median": 6.82,
+      "avgWin": 29.78,
+      "avgLoss": -4.65,
+      "expR": 2.04,
+      "pf": 9.93,
+      "byExit": {
+       "ma50": 85,
+       "stop": 11,
+       "time": 4
+      },
+      "days": 54.8
+     },
+     "eligible": {
+      "signals": 2953,
+      "trades": 2585,
+      "fillRate": 88,
+      "win": 61,
+      "avg": 14.29,
+      "median": 4.81,
+      "avgWin": 26.91,
+      "avgLoss": -5.18,
+      "expR": 1.79,
+      "pf": 8.02,
+      "byExit": {
+       "ma50": 81,
+       "stop": 13,
+       "time": 6
+      },
+      "days": 50.4
+     },
+     "ttpass": {
+      "signals": 7709,
+      "trades": 5271,
+      "fillRate": 68,
+      "win": 59,
+      "avg": 13.1,
+      "median": 4.03,
+      "avgWin": 25.79,
+      "avgLoss": -5.22,
+      "expR": 1.64,
+      "pf": 7.13,
+      "byExit": {
+       "ma50": 81,
+       "stop": 14,
+       "time": 5
+      },
+      "days": 49.0
+     }
+    },
+    "2026年前半": {
+     "top3": {
+      "signals": 53,
+      "trades": 53,
+      "fillRate": 100,
+      "win": 45,
+      "avg": 6.08,
+      "median": -2.99,
+      "avgWin": 22.23,
+      "avgLoss": -7.28,
+      "expR": 0.76,
+      "pf": 2.53,
+      "byExit": {
+       "ma50": 58,
+       "stop": 38,
+       "time": 4
+      },
+      "days": 30.1
+     },
+     "eligible": {
+      "signals": 1784,
+      "trades": 1635,
+      "fillRate": 92,
+      "win": 40,
+      "avg": 3.12,
+      "median": -4.24,
+      "avgWin": 18.49,
+      "avgLoss": -7.15,
+      "expR": 0.39,
+      "pf": 1.73,
+      "byExit": {
+       "ma50": 56,
+       "stop": 43,
+       "time": 1
+      },
+      "days": 26.7
+     },
+     "ttpass": {
+      "signals": 5669,
+      "trades": 3791,
+      "fillRate": 67,
+      "win": 35,
+      "avg": 2.14,
+      "median": -5.33,
+      "avgWin": 18.79,
+      "avgLoss": -6.98,
+      "expR": 0.27,
+      "pf": 1.48,
+      "byExit": {
+       "ma50": 56,
+       "stop": 44,
+       "time": 1
+      },
+      "days": 25.5
+     }
+    }
+   }
+  }
  },
  "groups": {
   "top3": {
-   "signals": 239,
-   "trades": 238,
-   "fillRate": 100,
-   "win": 41,
-   "avg": 3.68,
-   "median": -3.97,
-   "avgWin": 17.48,
-   "avgLoss": -5.97,
-   "expR": 0.74,
-   "pf": 2.05,
-   "byExit": {
-    "stop": 58,
-    "target": 31,
-    "time": 11
-   },
-   "days": 21.5
-  },
-  "top1": {
-   "signals": 80,
-   "trades": 80,
-   "fillRate": 100,
-   "win": 40,
-   "avg": 3.82,
-   "median": -3.82,
-   "avgWin": 17.69,
-   "avgLoss": -5.43,
-   "expR": 0.88,
-   "pf": 2.17,
-   "byExit": {
-    "stop": 59,
-    "target": 32,
-    "time": 9
-   },
-   "days": 21.4
-  },
-  "eligible": {
-   "signals": 7283,
-   "trades": 6321,
-   "fillRate": 87,
-   "win": 43,
-   "avg": 4.5,
-   "median": -3.75,
-   "avgWin": 18.23,
-   "avgLoss": -5.92,
-   "expR": 0.9,
-   "pf": 2.34,
+   "signals": 203,
+   "trades": 201,
+   "fillRate": 99,
+   "win": 44,
+   "avg": 4.69,
+   "median": -3.37,
+   "avgWin": 17.8,
+   "avgLoss": -5.72,
+   "expR": 0.89,
+   "pf": 2.47,
    "byExit": {
     "stop": 56,
     "target": 34,
     "time": 10
    },
-   "days": 22.6
+   "days": 22.4
   },
-  "ttpass": {
-   "signals": 21441,
-   "trades": 13666,
-   "fillRate": 64,
-   "win": 41,
-   "avg": 3.89,
-   "median": -3.92,
-   "avgWin": 18.03,
-   "avgLoss": -6.03,
-   "expR": 0.79,
-   "pf": 2.1,
+  "top1": {
+   "signals": 68,
+   "trades": 68,
+   "fillRate": 100,
+   "win": 47,
+   "avg": 5.96,
+   "median": -3.04,
+   "avgWin": 18.31,
+   "avgLoss": -5.01,
+   "expR": 1.2,
+   "pf": 3.25,
    "byExit": {
-    "stop": 58,
-    "target": 32,
+    "stop": 53,
+    "target": 40,
+    "time": 7
+   },
+   "days": 22.9
+  },
+  "eligible": {
+   "signals": 6511,
+   "trades": 5657,
+   "fillRate": 87,
+   "win": 45,
+   "avg": 5.07,
+   "median": -3.5,
+   "avgWin": 18.3,
+   "avgLoss": -5.76,
+   "expR": 1.01,
+   "pf": 2.6,
+   "byExit": {
+    "stop": 54,
+    "target": 36,
     "time": 10
    },
-   "days": 22.3
+   "days": 23.0
+  },
+  "ttpass": {
+   "signals": 18145,
+   "trades": 11739,
+   "fillRate": 65,
+   "win": 43,
+   "avg": 4.54,
+   "median": -3.65,
+   "avgWin": 18.19,
+   "avgLoss": -5.81,
+   "expR": 0.92,
+   "pf": 2.37,
+   "byExit": {
+    "stop": 56,
+    "target": 34,
+    "time": 10
+   },
+   "days": 22.5
   }
  },
  "byScore": [
   {
-   "range": "0〜35点",
-   "signals": 1468,
-   "trades": 1110,
+   "range": "0〜36点",
+   "signals": 1306,
+   "trades": 990,
    "fillRate": 76,
-   "win": 41,
-   "avg": 3.6,
-   "median": -4.69,
-   "avgWin": 18.27,
-   "avgLoss": -6.59,
-   "expR": 0.65,
-   "pf": 1.93,
-   "byExit": {
-    "stop": 58,
-    "target": 32,
-    "time": 10
-   },
-   "days": 22.4
-  },
-  {
-   "range": "35〜40点",
-   "signals": 1451,
-   "trades": 1207,
-   "fillRate": 83,
-   "win": 41,
-   "avg": 3.64,
-   "median": -4.35,
-   "avgWin": 17.91,
-   "avgLoss": -6.26,
-   "expR": 0.71,
-   "pf": 1.98,
-   "byExit": {
-    "stop": 58,
-    "target": 32,
-    "time": 9
-   },
-   "days": 22.0
-  },
-  {
-   "range": "40〜45点",
-   "signals": 1462,
-   "trades": 1278,
-   "fillRate": 87,
    "win": 44,
-   "avg": 4.65,
-   "median": -3.74,
-   "avgWin": 18.25,
-   "avgLoss": -5.93,
-   "expR": 0.95,
-   "pf": 2.39,
-   "byExit": {
-    "stop": 56,
-    "target": 34,
-    "time": 10
-   },
-   "days": 23.1
-  },
-  {
-   "range": "45〜51点",
-   "signals": 1453,
-   "trades": 1337,
-   "fillRate": 92,
-   "win": 45,
-   "avg": 5.25,
-   "median": -3.42,
-   "avgWin": 18.57,
-   "avgLoss": -5.56,
-   "expR": 1.04,
-   "pf": 2.71,
-   "byExit": {
-    "stop": 55,
-    "target": 37,
-    "time": 9
-   },
-   "days": 22.4
-  },
-  {
-   "range": "51〜100点",
-   "signals": 1449,
-   "trades": 1389,
-   "fillRate": 96,
-   "win": 45,
-   "avg": 5.11,
-   "median": -3.32,
-   "avgWin": 18.09,
-   "avgLoss": -5.36,
-   "expR": 1.1,
-   "pf": 2.72,
+   "avg": 4.51,
+   "median": -4.16,
+   "avgWin": 18.38,
+   "avgLoss": -6.41,
+   "expR": 0.79,
+   "pf": 2.26,
    "byExit": {
     "stop": 55,
     "target": 35,
     "time": 10
    },
+   "days": 22.3
+  },
+  {
+   "range": "36〜41点",
+   "signals": 1321,
+   "trades": 1105,
+   "fillRate": 84,
+   "win": 44,
+   "avg": 4.64,
+   "median": -3.73,
+   "avgWin": 18.14,
+   "avgLoss": -6.04,
+   "expR": 0.91,
+   "pf": 2.38,
+   "byExit": {
+    "stop": 55,
+    "target": 35,
+    "time": 10
+   },
+   "days": 23.0
+  },
+  {
+   "range": "41〜45点",
+   "signals": 1301,
+   "trades": 1146,
+   "fillRate": 88,
+   "win": 45,
+   "avg": 5.0,
+   "median": -3.52,
+   "avgWin": 18.28,
+   "avgLoss": -5.76,
+   "expR": 1.01,
+   "pf": 2.57,
+   "byExit": {
+    "stop": 55,
+    "target": 36,
+    "time": 9
+   },
    "days": 23.1
+  },
+  {
+   "range": "45〜51点",
+   "signals": 1283,
+   "trades": 1177,
+   "fillRate": 92,
+   "win": 46,
+   "avg": 5.54,
+   "median": -3.3,
+   "avgWin": 18.59,
+   "avgLoss": -5.49,
+   "expR": 1.1,
+   "pf": 2.86,
+   "byExit": {
+    "stop": 54,
+    "target": 37,
+    "time": 9
+   },
+   "days": 23.0
+  },
+  {
+   "range": "51〜100点",
+   "signals": 1300,
+   "trades": 1239,
+   "fillRate": 95,
+   "win": 46,
+   "avg": 5.5,
+   "median": -3.16,
+   "avgWin": 18.13,
+   "avgLoss": -5.22,
+   "expR": 1.19,
+   "pf": 2.95,
+   "byExit": {
+    "stop": 53,
+    "target": 36,
+    "time": 10
+   },
+   "days": 23.4
   }
  ],
  "byMarket": {
   "up": {
-   "signals": 180,
-   "trades": 179,
+   "signals": 150,
+   "trades": 148,
    "fillRate": 99,
-   "win": 36,
-   "avg": 2.81,
-   "median": -4.26,
-   "avgWin": 18.0,
-   "avgLoss": -5.85,
-   "expR": 0.57,
-   "pf": 1.75,
+   "win": 41,
+   "avg": 4.03,
+   "median": -3.9,
+   "avgWin": 18.05,
+   "avgLoss": -5.54,
+   "expR": 0.77,
+   "pf": 2.22,
    "byExit": {
-    "stop": 63,
-    "target": 28,
+    "stop": 59,
+    "target": 32,
     "time": 9
    },
-   "days": 19.9
+   "days": 21.2
   },
   "notup": {
-   "signals": 59,
-   "trades": 59,
+   "signals": 53,
+   "trades": 53,
    "fillRate": 100,
-   "win": 56,
-   "avg": 6.34,
-   "median": 6.0,
-   "avgWin": 16.44,
-   "avgLoss": -6.49,
-   "expR": 1.26,
-   "pf": 3.21,
+   "win": 55,
+   "avg": 6.55,
+   "median": 7.02,
+   "avgWin": 17.27,
+   "avgLoss": -6.39,
+   "expR": 1.2,
+   "pf": 3.27,
    "byExit": {
-    "stop": 44,
-    "target": 41,
-    "time": 15
+    "stop": 45,
+    "target": 42,
+    "time": 13
    },
-   "days": 26.3
+   "days": 25.6
   }
  },
  "recentPicks": [
   {
-   "date": "2026-03-24",
-   "code": "1899",
-   "score": 53.7,
+   "date": "2025-12-12",
+   "code": "5857",
+   "score": 58.1,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 21.1,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2025-12-19",
+   "code": "9551",
+   "score": 65.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -4.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2025-12-19",
+   "code": "1852",
+   "score": 64.0,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2025-12-19",
+   "code": "8804",
+   "score": 63.2,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2025-12-26",
+   "code": "3105",
+   "score": 64.8,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2025-12-26",
+   "code": "3837",
+   "score": 64.2,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.6,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2025-12-26",
+   "code": "8707",
+   "score": 62.9,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-07",
+   "code": "8522",
+   "score": 69.6,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 21.2,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-07",
+   "code": "1814",
+   "score": 67.6,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -4.3,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-07",
+   "code": "8387",
+   "score": 64.5,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.9,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-15",
+   "code": "3153",
+   "score": 60.5,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -4.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-15",
+   "code": "7350",
+   "score": 60.5,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -4.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-15",
+   "code": "5830",
+   "score": 60.1,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -4.3,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-22",
+   "code": "8338",
+   "score": 62.3,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-22",
+   "code": "3153",
+   "score": 58.9,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -6.1,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-22",
+   "code": "6134",
+   "score": 57.5,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -4.6,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-01-29",
+   "code": "3941",
+   "score": 72.0,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-29",
+   "code": "9412",
+   "score": 71.7,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-01-29",
+   "code": "7456",
+   "score": 62.3,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-02-05",
+   "code": "7327",
+   "score": 62.0,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": 10.8,
+    "exit": "time"
+   }
+  },
+  {
+   "date": "2026-02-05",
+   "code": "6745",
+   "score": 60.5,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": 20.0,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-02-05",
+   "code": "2108",
+   "score": 58.7,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -5.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "code": "4022",
+   "score": 58.9,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "code": "3288",
+   "score": 57.1,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -6.2,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-13",
+   "code": "4028",
+   "score": 55.1,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -5.9,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-20",
+   "code": "7003",
+   "score": 62.1,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-20",
+   "code": "6490",
+   "score": 61.1,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -8.8,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-02-20",
+   "code": "1938",
+   "score": 58.3,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -7.7,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "code": "6101",
+   "score": 60.7,
+   "rank": 1,
+   "marketUp": true,
+   "result": {
+    "ret": -7.1,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "code": "4220",
+   "score": 57.1,
+   "rank": 2,
+   "marketUp": true,
+   "result": {
+    "ret": -5.4,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-02",
+   "code": "6592",
+   "score": 56.8,
+   "rank": 3,
+   "marketUp": true,
+   "result": {
+    "ret": -10.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-09",
+   "code": "8715",
+   "score": 42.6,
    "rank": 1,
    "marketUp": false,
    "result": {
-    "ret": -6.9,
+    "ret": 20.5,
+    "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-09",
+   "code": "1605",
+   "score": 34.7,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-16",
+   "code": "8031",
+   "score": 47.6,
+   "rank": 1,
+   "marketUp": false,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-16",
+   "code": "6787",
+   "score": 45.3,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": -8.0,
+    "exit": "stop"
+   }
+  },
+  {
+   "date": "2026-03-16",
+   "code": "1605",
+   "score": 43.6,
+   "rank": 3,
+   "marketUp": false,
+   "result": {
+    "ret": -8.1,
     "exit": "stop"
    }
   },
@@ -236,11 +3672,22 @@
    "date": "2026-03-24",
    "code": "2874",
    "score": 49.3,
-   "rank": 2,
+   "rank": 1,
    "marketUp": false,
    "result": {
     "ret": 20.0,
     "exit": "target"
+   }
+  },
+  {
+   "date": "2026-03-24",
+   "code": "1899",
+   "score": 42.7,
+   "rank": 2,
+   "marketUp": false,
+   "result": {
+    "ret": -6.9,
+    "exit": "stop"
    }
   },
   {
@@ -344,13 +3791,13 @@
   },
   {
    "date": "2026-04-14",
-   "code": "6490",
-   "score": 55.3,
+   "code": "3105",
+   "score": 53.4,
    "rank": 3,
    "marketUp": true,
    "result": {
-    "ret": -7.9,
-    "exit": "stop"
+    "ret": 20.0,
+    "exit": "target"
    }
   },
   {
@@ -432,24 +3879,24 @@
   },
   {
    "date": "2026-05-11",
-   "code": "6383",
-   "score": 54.2,
+   "code": "4182",
+   "score": 53.8,
    "rank": 2,
    "marketUp": true,
    "result": {
-    "ret": -5.6,
+    "ret": -6.6,
     "exit": "stop"
    }
   },
   {
    "date": "2026-05-11",
-   "code": "4182",
-   "score": 53.8,
+   "code": "6976",
+   "score": 53.5,
    "rank": 3,
    "marketUp": true,
    "result": {
-    "ret": -6.6,
-    "exit": "stop"
+    "ret": 20.3,
+    "exit": "target"
    }
   },
   {
@@ -465,420 +3912,24 @@
   },
   {
    "date": "2026-05-18",
-   "code": "3132",
-   "score": 52.8,
+   "code": "5301",
+   "score": 52.6,
    "rank": 2,
    "marketUp": true,
    "result": {
-    "ret": -8.0,
-    "exit": "stop"
+    "ret": 20.0,
+    "exit": "target"
    }
   },
   {
    "date": "2026-05-18",
-   "code": "5301",
-   "score": 52.6,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-05-25",
-   "code": "8707",
-   "score": 54.4,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-05-25",
-   "code": "8361",
-   "score": 53.0,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -6.9,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-05-25",
-   "code": "5563",
-   "score": 52.7,
+   "code": "6480",
+   "score": 52.5,
    "rank": 3,
    "marketUp": true,
    "result": {
     "ret": -8.0,
     "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-01",
-   "code": "4980",
-   "score": 52.9,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -11.7,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-01",
-   "code": "4043",
-   "score": 50.1,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -8.2,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-01",
-   "code": "3101",
-   "score": 48.7,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-08",
-   "code": "6742",
-   "score": 55.4,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-08",
-   "code": "9678",
-   "score": 49.7,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -5.2,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-08",
-   "code": "8381",
-   "score": 48.9,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-06-15",
-   "code": "6407",
-   "score": 58.7,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -8.2,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-15",
-   "code": "6266",
-   "score": 54.9,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-06-15",
-   "code": "6376",
-   "score": 54.3,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-06-22",
-   "code": "6490",
-   "score": 53.0,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-22",
-   "code": "7609",
-   "score": 47.9,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -8.9,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-22",
-   "code": "6941",
-   "score": 47.7,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-29",
-   "code": "8387",
-   "score": 50.2,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-06-29",
-   "code": "9983",
-   "score": 48.5,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -5.1,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-06-29",
-   "code": "9962",
-   "score": 46.8,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": -7.2,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-06",
-   "code": "8418",
-   "score": 59.8,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -5.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-06",
-   "code": "6785",
-   "score": 57.3,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -8.1,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-06",
-   "code": "6324",
-   "score": 54.2,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-13",
-   "code": "7600",
-   "score": 55.5,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -7.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-13",
-   "code": "8306",
-   "score": 52.6,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": 0.4,
-    "exit": "time"
-   }
-  },
-  {
-   "date": "2026-07-13",
-   "code": "9304",
-   "score": 49.9,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-21",
-   "code": "7322",
-   "score": 60.7,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-21",
-   "code": "8393",
-   "score": 56.6,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-07-21",
-   "code": "6098",
-   "score": 54.4,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": 29.3,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-07-28",
-   "code": "2674",
-   "score": 62.7,
-   "rank": 1,
-   "marketUp": false,
-   "result": {
-    "ret": -5.6,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-28",
-   "code": "8541",
-   "score": 56.4,
-   "rank": 2,
-   "marketUp": false,
-   "result": {
-    "ret": -8.0,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-07-28",
-   "code": "2810",
-   "score": 54.9,
-   "rank": 3,
-   "marketUp": false,
-   "result": {
-    "ret": -3.4,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-08-04",
-   "code": "2371",
-   "score": 66.4,
-   "rank": 1,
-   "marketUp": false,
-   "result": {
-    "ret": 0.6,
-    "exit": "time"
-   }
-  },
-  {
-   "date": "2026-08-04",
-   "code": "6250",
-   "score": 49.0,
-   "rank": 2,
-   "marketUp": false,
-   "result": {
-    "ret": 6.0,
-    "exit": "time"
-   }
-  },
-  {
-   "date": "2026-08-04",
-   "code": "6742",
-   "score": 47.8,
-   "rank": 3,
-   "marketUp": false,
-   "result": {
-    "ret": 20.2,
-    "exit": "target"
-   }
-  },
-  {
-   "date": "2026-08-12",
-   "code": "2371",
-   "score": 53.7,
-   "rank": 1,
-   "marketUp": true,
-   "result": {
-    "ret": -0.1,
-    "exit": "time"
-   }
-  },
-  {
-   "date": "2026-08-12",
-   "code": "2108",
-   "score": 52.8,
-   "rank": 2,
-   "marketUp": true,
-   "result": {
-    "ret": -6.4,
-    "exit": "stop"
-   }
-  },
-  {
-   "date": "2026-08-12",
-   "code": "8334",
-   "score": 52.8,
-   "rank": 3,
-   "marketUp": true,
-   "result": {
-    "ret": 20.0,
-    "exit": "target"
    }
   }
  ]
