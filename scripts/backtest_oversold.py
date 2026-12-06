@@ -79,6 +79,9 @@ VARIANTS = {
     "wb10_e10":  {"label": "全銘柄の20%以上が10日線-7%以下（投げ売りの広がり）＋本銘柄も10日線乖離-7%以下・10日線で売り", "breadth10": 20, "ext10": -7, "stop": 0.08, "exit": "ma10", "hold": 10},
     "wb25_e10":  {"label": "投げ売りの広がり（25日線基準15%以上）＋10日線乖離-7%以下・10日線で売り", "breadth": 15, "ext10": -7, "stop": 0.08, "exit": "ma10", "hold": 10},
     "wb25_x10":  {"label": "本命ルール（投げ売りの広がり＋25日線乖離-10%以下）で買い、売りは10日線（早めの利確）", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "ma10", "hold": 10},
+    # ---- 2段階の売り（本命ルールで買い、半分ずつ売る）----
+    "split":     {"label": "本命ルールで買い、半分を10日線・残りを25日線で売り（損切り-8%は両方）", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "split", "ex1": "ma10", "ex2": "ma25", "hold": 15},
+    "split_be":  {"label": "本命ルールで買い、半分を10日線で売ったら、残りの損切りを買値に引き上げて25日線で売り", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "split", "ex1": "ma10", "ex2": "ma25", "hold": 15, "be": True},
 }
 
 
@@ -133,6 +136,8 @@ def simulate(a: dict, t: int, v: dict):
         return None, n                                    # 結果がまだ出ていない
     entry = a["open"][ei]
     stop = entry * (1 - v["stop"])
+    if v["exit"] == "split":
+        return split_exit(a, ei, entry, stop, v)
     tp = entry * (1 + v["tp"]) if v["exit"] == "tp" else None
     for k in range(ei, ei + v["hold"] + 1):
         lo, hi, op = a["low"][k], a["high"][k], a["open"][k]
@@ -153,6 +158,31 @@ def simulate(a: dict, t: int, v: dict):
         k = ei + v["hold"]
         ex, why = a["close"][k], "time"
     return {"traded": True, "ret": ex / entry - 1, "why": why, "days": k - ei}, k
+
+
+def split_exit(a: dict, ei: int, entry: float, stop: float, v: dict):
+    """2段階の売り：半分を ex1（10日線）で、残りを ex2（25日線）で売る。損益は2つの平均。
+    be=True なら、半分を売った後の残りの損切りを買値（建値）に引き上げる。"""
+    first = None                                          # (売った価格, 日) 半分目
+    last = ei + v["hold"]
+    for k in range(ei, last + 1):
+        lo, hi, op = a["low"][k], a["high"][k], a["open"][k]
+        cur_stop = entry if (first and v.get("be")) else stop
+        if lo <= cur_stop:                                # 損切り（同じ日なら損切り優先）
+            px = min(cur_stop, op) if k > ei else cur_stop
+            if first is None:
+                return {"traded": True, "ret": px / entry - 1, "why": "stop", "days": k - ei}, k
+            ret = (first[0] + px) / 2 / entry - 1
+            return {"traded": True, "ret": ret, "why": "half+" + ("be" if v.get("be") else "stop"), "days": k - ei}, k
+        if first is None and hi >= a[v["ex1"]][k]:
+            first = (max(a[v["ex1"]][k], op) if k > ei else a[v["ex1"]][k], k)
+        if first is not None and hi >= a[v["ex2"]][k]:
+            px = max(a[v["ex2"]][k], op) if k > ei else a[v["ex2"]][k]
+            return {"traded": True, "ret": (first[0] + px) / 2 / entry - 1, "why": "both", "days": k - ei}, k
+    px = a["close"][last]
+    if first is None:
+        return {"traded": True, "ret": px / entry - 1, "why": "time", "days": last - ei}, last
+    return {"traded": True, "ret": (first[0] + px) / 2 / entry - 1, "why": "half+time", "days": last - ei}, last
 
 
 def signal(a: dict, t: int, v: dict) -> bool:
