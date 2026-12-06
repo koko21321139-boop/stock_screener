@@ -214,17 +214,19 @@ function detail(i) {
 }
 
 // エントリー目安（ミネルヴィニ／オニール）：ピボット超えで買い、ピボット+5%までが買ってよい範囲、
-// 損切りは値動きの大きさ（ATR の 2 倍）に合わせて買値の -3〜-8%、利確の目安は +20%
+// 損切りは値動きの大きさ（ATR の 2 倍）に合わせて買値の -3〜-8%。
+// 手仕舞いは「終値が50日線を割ったら」。日本株のバックテストで、+20%で利確するより成績が良かった（+20%は参考表示）
 const yen = v => Math.round(v).toLocaleString('ja-JP');
 function plan(i) {
   if (!i.pivot || !i.close) return '';
   const p = i.pivot, stop = i.stopPct ?? 7, lim = p * 1.05, cut = p * (1 - stop / 100), tp = p * 1.2;
+  const ma50 = i.ext50 != null ? i.close / (1 + i.ext50 / 100) : null;   // 今の50日線の値
   const st = i.close < p ? `ピボットまで あと${((p / i.close - 1) * 100).toFixed(1)}%（超えたら買い）`
     : i.close <= lim ? 'ピボット超え：買ってよい範囲内' : `ピボット+5%超え：追いかけ買いは避ける`;
   return `<div class="plan">
     <span class="buy">買い<b>${yen(p)}</b></span><span>上限<b>${yen(lim)}</b></span>
-    <span class="cut">損切り -${stop.toFixed(1)}%<b>${yen(cut)}</b></span><span>利確目安<b>${yen(tp)}</b></span>
-    <span class="st">${st}</span></div>`;
+    <span class="cut">損切り -${stop.toFixed(1)}%<b>${yen(cut)}</b></span><span>手仕舞い<b>50日線割れ</b></span>
+    <span class="st">${st}<br>買った後は、終値が50日線${ma50 ? `（今は約${yen(ma50)}）` : ''}を割ったら手仕舞い。+20%（${yen(tp)}）での利確より成績が良かったルールです。</span></div>`;
 }
 
 // 総合スコア（100点満点）：ミネルヴィニ（SEPA）の重要度に沿った配点
