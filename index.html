@@ -356,17 +356,18 @@ function sigCards() {
 }
 
 // 売られすぎ（逆張り）：本命は「投げ売り局面」。全銘柄の15%以上が25日線から-10%以下に離れた日に、
-// 25日線から-10%以下の銘柄を買い、25日線で売る（損切り-8%）。日本株のバックテストで勝率8割前後だったルール。
+// 25日線から-10%以下の銘柄を買い、半分を10日線・残りを25日線で売る（損切り-8%、建値への引き上げはしない）。
+// 日本株のバックテストで勝率84%・平均+7.5%（全部25日線より勝率・PFが高く、全部10日線より平均が大きい）。
 // 投げ売り局面でないときは、個別の売られすぎは効きにくい（同じバックテストで優位性なし）ので参考表示のみ。
 let OSBT = null;   // data/backtest_oversold.json（scripts/backtest_oversold.py が作る）
 function washoutBanner() {
   const w = D.washout;
   if (!w) return `<div class="sig"><b>投げ売りの判定は次回の更新から表示されます</b></div>`;
   const hist = (w.history || []).slice(-10).map(([d, x]) => `${d.slice(5).replace('-', '/')} ${x}%`).join('　');
-  const bt = OSBT?.variants?.wb_e25?.all;
+  const bt = OSBT?.variants?.split?.all || OSBT?.variants?.wb_e25?.all;
   const btLine = bt?.trades ? `<small>過去の成績（${esc((OSBT.from || '').slice(0, 7))}〜）：勝率${bt.win}%・平均+${bt.avg}%・平均${bt.days}日保有・年${bt.signalDaysPerYear ?? '—'}日の出番</small>` : '';
   return w.active
-    ? `<div class="sig go"><b>🟢 投げ売り局面：逆張りのチャンス</b><small>全銘柄の${w.breadth25}%が25日線から-10%以下に離れています（基準${w.threshold}%）。下の銘柄を数銘柄に分けて買い、25日線で売り、損切りは-8%。</small>${btLine}<small>直近：${hist}</small></div>`
+    ? `<div class="sig go"><b>🟢 投げ売り局面：逆張りのチャンス</b><small>全銘柄の${w.breadth25}%が25日線から-10%以下に離れています（基準${w.threshold}%）。下の銘柄を数銘柄に分けて買い、半分を10日線・残りを25日線で売る。損切りは-8%。</small>${btLine}<small>直近：${hist}</small></div>`
     : `<div class="sig"><b>⚪ 平常時：逆張りは見送り</b><small>投げ売りの広がりは${w.breadth25}%（基準${w.threshold}%）。平常時の個別の売られすぎは、過去の検証で優位性がありませんでした。下は参考表示です。</small>${btLine}<small>直近：${hist}</small></div>`;
 }
 const OS_MODES = [['w25', '25日線-10%以下（本命ルール）'], ['d20', '50日線-20%以下'], ['d25', '50日線-25%以下'], ['d30', '50日線-30%以下']];
@@ -380,6 +381,7 @@ function oversoldView() {
   arr.sort((a, b) => a[key] - b[key]);
   const rows = arr.slice(0, state.limit).map(i => {
     const ma = i.close / (1 + i[key] / 100), up = (ma / i.close - 1) * 100;
+    const ma10 = mode === 'w25' && i.ext10 != null ? i.close / (1 + i.ext10 / 100) : null;
     const stopPct = mode === 'w25' ? 8 : 10;
     const tags = [(i.ud ?? 0) >= 1.2 && '<span class="pill">買い集め</span>', (i.chg ?? 0) > 0 && '<span class="pill ok">当日上昇</span>',
       (d => d != null && d >= 0 && d <= 14 && `<span class="pill warn">決算まで${d}日</span>`)(daysTo(i))].filter(Boolean).join('');
@@ -387,7 +389,8 @@ function oversoldView() {
       <span class="meta">${esc(i.sector)}</span><span class="ext">${i[key].toFixed(1)}%</span></div>
       <div class="os-nums"><span>株価<b>${yen(i.close)}</b></span><span>当日<b>${sgn(i.chg, 1)}</b></span>
         <span>高値から<b>${sgn(i.fromHigh, 0)}</b></span><span>RS<b>${i.rs ?? '—'}</b></span>
-        <span>${mode === 'w25' ? '25' : '50'}日線（目標）<b>${yen(ma)}</b></span><span>そこまで<b>+${up.toFixed(0)}%</b></span>
+        ${ma10 ? `<span>半分：10日線<b>${yen(ma10)}</b></span><span>残り：25日線<b>${yen(ma)}</b></span>`
+          : `<span>${mode === 'w25' ? '25' : '50'}日線（目標）<b>${yen(ma)}</b></span><span>そこまで<b>+${up.toFixed(0)}%</b></span>`}
         <span>損切り-${stopPct}%<b>${yen(i.close * (1 - stopPct / 100))}</b></span><span>出来高比<b>${i.ud ?? '—'}</b></span></div>
       ${tags ? `<div class="tags">${tags}</div>` : ''}</div>`;
   }).join('');
@@ -398,7 +401,7 @@ function oversoldView() {
     <div class="sortbar">${arr.length}銘柄（乖離が大きい順）</div>
     ${noExt25 ? '<div class="empty">25日線乖離のデータは次回の更新から表示されます</div>' : rows || '<div class="empty">該当する銘柄はありません</div>'}
     ${arr.length > state.limit ? `<button class="more" id="more">さらに表示（残り${arr.length - state.limit}）</button>` : ''}
-    <p class="note">本命ルールは「投げ売り局面（全銘柄の15%以上が25日線から-10%以下）のときだけ、25日線から-10%以下の銘柄を買い、25日線に戻ったら売る。損切りは-8%」です。日本株の過去約3年の検証で、勝率は8割前後、普段の地合いでも機能しました。ただし出番は年に数回で、同じ日に多くの銘柄が一斉にシグナルを出すため、数銘柄に分けて買います。平常時の個別の売られすぎ（50日線-20%以下など）は、同じ検証で優位性が確認できませんでした。手数料・上場廃止銘柄は検証に含まれていません。決算日・信用規制は別途確認してください。</p>`;
+    <p class="note">本命ルールは「投げ売り局面（全銘柄の15%以上が25日線から-10%以下）のときだけ、25日線から-10%以下の銘柄を買い、半分を10日線、残りを25日線に戻ったら売る。損切りは-8%（半分売った後も買値には引き上げない）」です。日本株の過去約3年の検証で、勝率84%・平均+7.5%、普段の地合いでも機能しました。ただし出番は年に数回で、同じ日に多くの銘柄が一斉にシグナルを出すため、数銘柄に分けて買います。平常時の個別の売られすぎ（50日線-20%以下など）は、同じ検証で優位性が確認できませんでした。手数料・上場廃止銘柄は検証に含まれていません。決算日・信用規制は別途確認してください。</p>`;
 }
 
 function secRank(name) {
