@@ -115,6 +115,11 @@ input[type=search]{width:100%;font:inherit;padding:9px 11px;border:1px solid var
 .sig.go{background:var(--ok-soft);border-color:var(--ok)} .sig.attempt{background:#fdf1d8;border-color:#e0b44a} .sig.wait{background:var(--down-soft);border-color:var(--down)}
 @media (prefers-color-scheme:dark){.sig.attempt{background:#3a2e14}}
 .sig small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.os-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:7px}
+.os-row .top{display:flex;align-items:baseline;gap:6px}
+.os-row .ext{margin-left:auto;font-family:var(--num);font-weight:700;color:var(--down)}
+.os-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.os-nums b{display:block;color:var(--ink);font-family:var(--num);font-size:13px}
 .more{display:block;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px}
 </style>
 </head>
@@ -129,6 +134,7 @@ input[type=search]{width:100%;font:inherit;padding:9px 11px;border:1px solid var
     <button class="tab" role="tab" data-tab="pass">通過<span class="n" id="n-pass"></span></button>
     <button class="tab" role="tab" data-tab="near">あと一歩<span class="n" id="n-near"></span></button>
     <button class="tab" role="tab" data-tab="sector">業種</button>
+    <button class="tab" role="tab" data-tab="oversold">売られすぎ</button>
     <button class="tab" role="tab" data-tab="market">地合い</button>
     <button class="tab" role="tab" data-tab="search">検索</button>
   </nav>
@@ -349,6 +355,52 @@ function sigCards() {
     `<p class="note">フォロースルーデーは、指数が調整（5%以上の下落）で安値をつけた後、反発の試み4日目以降に、+1.2%以上の上昇と前日を上回る出来高がそろった日です。オニールは、これを新規の買いを再開してよい合図としています。ただし合図の後に失敗することもあるため、最初は少額から始め、損切りを徹底します。</p>`;
 }
 
+// 売られすぎ（逆張り）：本命は「投げ売り局面」。全銘柄の15%以上が25日線から-10%以下に離れた日に、
+// 25日線から-10%以下の銘柄を買い、25日線で売る（損切り-8%）。日本株のバックテストで勝率8割前後だったルール。
+// 投げ売り局面でないときは、個別の売られすぎは効きにくい（同じバックテストで優位性なし）ので参考表示のみ。
+let OSBT = null;   // data/backtest_oversold.json（scripts/backtest_oversold.py が作る）
+function washoutBanner() {
+  const w = D.washout;
+  if (!w) return `<div class="sig"><b>投げ売りの判定は次回の更新から表示されます</b></div>`;
+  const hist = (w.history || []).slice(-10).map(([d, x]) => `${d.slice(5).replace('-', '/')} ${x}%`).join('　');
+  const bt = OSBT?.variants?.wb_e25?.all;
+  const btLine = bt?.trades ? `<small>過去の成績（${esc((OSBT.from || '').slice(0, 7))}〜）：勝率${bt.win}%・平均+${bt.avg}%・平均${bt.days}日保有・年${bt.signalDaysPerYear ?? '—'}日の出番</small>` : '';
+  return w.active
+    ? `<div class="sig go"><b>🟢 投げ売り局面：逆張りのチャンス</b><small>全銘柄の${w.breadth25}%が25日線から-10%以下に離れています（基準${w.threshold}%）。下の銘柄を数銘柄に分けて買い、25日線で売り、損切りは-8%。</small>${btLine}<small>直近：${hist}</small></div>`
+    : `<div class="sig"><b>⚪ 平常時：逆張りは見送り</b><small>投げ売りの広がりは${w.breadth25}%（基準${w.threshold}%）。平常時の個別の売られすぎは、過去の検証で優位性がありませんでした。下は参考表示です。</small>${btLine}<small>直近：${hist}</small></div>`;
+}
+const OS_MODES = [['w25', '25日線-10%以下（本命ルール）'], ['d20', '50日線-20%以下'], ['d25', '50日線-25%以下'], ['d30', '50日線-30%以下']];
+function oversoldView() {
+  const mode = state.osMode || 'w25';
+  const key = mode === 'w25' ? 'ext25' : 'ext50';
+  const thr = mode === 'w25' ? -10 : -Number(mode.slice(1));
+  let arr = D.items.filter(i => i[key] != null && i[key] <= thr);
+  if (state.osUd) arr = arr.filter(i => (i.ud ?? 0) >= 1);
+  if (state.osUp) arr = arr.filter(i => (i.chg ?? 0) > 0);
+  arr.sort((a, b) => a[key] - b[key]);
+  const rows = arr.slice(0, state.limit).map(i => {
+    const ma = i.close / (1 + i[key] / 100), up = (ma / i.close - 1) * 100;
+    const stopPct = mode === 'w25' ? 8 : 10;
+    const tags = [(i.ud ?? 0) >= 1.2 && '<span class="pill">買い集め</span>', (i.chg ?? 0) > 0 && '<span class="pill ok">当日上昇</span>',
+      (d => d != null && d >= 0 && d <= 14 && `<span class="pill warn">決算まで${d}日</span>`)(daysTo(i))].filter(Boolean).join('');
+    return `<div class="os-row"><div class="top"><span class="name">${esc(i.name)}</span><span class="code">${esc(i.code)}</span>
+      <span class="meta">${esc(i.sector)}</span><span class="ext">${i[key].toFixed(1)}%</span></div>
+      <div class="os-nums"><span>株価<b>${yen(i.close)}</b></span><span>当日<b>${sgn(i.chg, 1)}</b></span>
+        <span>高値から<b>${sgn(i.fromHigh, 0)}</b></span><span>RS<b>${i.rs ?? '—'}</b></span>
+        <span>${mode === 'w25' ? '25' : '50'}日線（目標）<b>${yen(ma)}</b></span><span>そこまで<b>+${up.toFixed(0)}%</b></span>
+        <span>損切り-${stopPct}%<b>${yen(i.close * (1 - stopPct / 100))}</b></span><span>出来高比<b>${i.ud ?? '—'}</b></span></div>
+      ${tags ? `<div class="tags">${tags}</div>` : ''}</div>`;
+  }).join('');
+  const noExt25 = mode === 'w25' && !D.items.some(i => i.ext25 != null);
+  return washoutBanner() + `<div class="chips">${OS_MODES.map(([k, l]) => `<button class="chip" data-osmode="${k}" aria-pressed="${k === mode}">${l}</button>`).join('')}
+      <button class="chip" data-osflag="osUd" aria-pressed="${!!state.osUd}">買い集め（出来高比≧1）</button>
+      <button class="chip" data-osflag="osUp" aria-pressed="${!!state.osUp}">当日上昇</button></div>
+    <div class="sortbar">${arr.length}銘柄（乖離が大きい順）</div>
+    ${noExt25 ? '<div class="empty">25日線乖離のデータは次回の更新から表示されます</div>' : rows || '<div class="empty">該当する銘柄はありません</div>'}
+    ${arr.length > state.limit ? `<button class="more" id="more">さらに表示（残り${arr.length - state.limit}）</button>` : ''}
+    <p class="note">本命ルールは「投げ売り局面（全銘柄の15%以上が25日線から-10%以下）のときだけ、25日線から-10%以下の銘柄を買い、25日線に戻ったら売る。損切りは-8%」です。日本株の過去約3年の検証で、勝率は8割前後、普段の地合いでも機能しました。ただし出番は年に数回で、同じ日に多くの銘柄が一斉にシグナルを出すため、数銘柄に分けて買います。平常時の個別の売られすぎ（50日線-20%以下など）は、同じ検証で優位性が確認できませんでした。手数料・上場廃止銘柄は検証に含まれていません。決算日・信用規制は別途確認してください。</p>`;
+}
+
 function secRank(name) {
   const x = (D.sectors || []).find(s => s.name === name);
   return x?.rank ? `（${x.rank}位）` : '';
@@ -455,6 +507,7 @@ function render() {
   else if (state.tab === 'near') m.innerHTML = list(near);
   else if (state.tab === 'market') m.innerHTML = marketView();
   else if (state.tab === 'sector') m.innerHTML = sectorView();
+  else if (state.tab === 'oversold') m.innerHTML = oversoldView();
   else {
     // 入力欄は作り直さず、結果だけ書き換える（作り直すと日本語入力の変換やキーボードが切れるため）
     m.innerHTML = `<input type="search" id="q" placeholder="銘柄名・コード" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><div id="hits"></div>`;
@@ -497,6 +550,10 @@ async function copyList(kind) {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c) { copyList(c.dataset.copy); return; }
+  const om = e.target.closest('[data-osmode]');
+  if (om) { state.osMode = om.dataset.osmode; state.limit = 60; render(); return; }
+  const of = e.target.closest('[data-osflag]');
+  if (of) { const k = of.dataset.osflag; state[k] = !state[k]; state.limit = 60; render(); return; }
   const pr = e.target.closest('[data-period]');
   if (pr) { state.secPeriod = pr.dataset.period; store.set('secPeriod', state.secPeriod); render(); return; }
   const sc = e.target.closest('[data-sector]');
@@ -514,6 +571,7 @@ async function boot() {
     if (!a.ok) throw new Error(a.status);
     D = await a.json(); HIST = b.ok ? await b.json() : {};
     try { const g = await fetch('data/market_signal.json', { cache: 'no-cache' }); SIG = g.ok ? await g.json() : null; } catch { SIG = null; }
+    try { const g = await fetch('data/backtest_oversold.json', { cache: 'no-cache' }); OSBT = g.ok ? await g.json() : null; } catch { OSBT = null; }
     try { const x = await fetch('data/exclude.json', { cache: 'no-cache' }); EXCL = x.ok ? await x.json() : {}; } catch { EXCL = {}; }
     D.items = D.items.filter(i => !EXCL[i.code]);   // TOBなどで除外した銘柄を外す（data/exclude.json）
     render();
