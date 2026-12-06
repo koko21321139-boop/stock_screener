@@ -1,0 +1,1253 @@
+{
+ "updated": "2026-12-06T22:39+09:00",
+ "universe": 1551,
+ "from": "2024-03-05",
+ "to": "2026-12-04",
+ "baseline20d": 1.4,
+ "note": "手数料・スリッページ・貸借の制約は考慮していない。今の構成銘柄で計算（上場廃止は含まれない）。",
+ "variants": {
+  "d20": {
+   "label": "乖離-20%以下で買い・50日線で売り・損切り-10%・最長20日",
+   "all": {
+    "trades": 1628,
+    "win": 66,
+    "avg": 6.76,
+    "median": 7.5,
+    "avgWin": 14.95,
+    "avgLoss": -8.86,
+    "pf": 3.22,
+    "byExit": {
+     "time": 41,
+     "ma50": 34,
+     "stop": 25
+    },
+    "days": 13.8
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 626,
+     "win": 44,
+     "avg": 0.9,
+     "median": -3.24,
+     "avgWin": 13.45,
+     "avgLoss": -9.06,
+     "pf": 1.18,
+     "byExit": {
+      "stop": 44,
+      "time": 38,
+      "ma50": 18
+     },
+     "days": 12.7
+    },
+    "TOPIXが200日線の下": {
+     "trades": 1002,
+     "win": 79,
+     "avg": 10.42,
+     "median": 12.16,
+     "avgWin": 15.48,
+     "avgLoss": -8.53,
+     "pf": 6.81,
+     "byExit": {
+      "ma50": 43,
+      "time": 43,
+      "stop": 14
+     },
+     "days": 14.5
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 98,
+     "win": 50,
+     "avg": 1.12,
+     "median": 0.0,
+     "avgWin": 10.39,
+     "avgLoss": -8.15,
+     "pf": 1.28,
+     "byExit": {
+      "time": 49,
+      "stop": 36,
+      "ma50": 15
+     },
+     "days": 15.4
+    },
+    "2024年後半": {
+     "trades": 648,
+     "win": 75,
+     "avg": 8.98,
+     "median": 9.25,
+     "avgWin": 14.45,
+     "avgLoss": -7.84,
+     "pf": 5.67,
+     "byExit": {
+      "time": 48,
+      "ma50": 38,
+      "stop": 14
+     },
+     "days": 14.3
+    },
+    "2025年前半": {
+     "trades": 367,
+     "win": 81,
+     "avg": 12.25,
+     "median": 14.91,
+     "avgWin": 17.49,
+     "avgLoss": -10.39,
+     "pf": 7.27,
+     "byExit": {
+      "ma50": 52,
+      "time": 32,
+      "stop": 15
+     },
+     "days": 14.8
+    },
+    "2025年後半": {
+     "trades": 70,
+     "win": 49,
+     "avg": 1.67,
+     "median": -0.7,
+     "avgWin": 12.13,
+     "avgLoss": -8.22,
+     "pf": 1.39,
+     "byExit": {
+      "time": 46,
+      "stop": 36,
+      "ma50": 19
+     },
+     "days": 14.7
+    },
+    "2026年前半": {
+     "trades": 208,
+     "win": 49,
+     "avg": 0.93,
+     "median": -0.9,
+     "avgWin": 11.16,
+     "avgLoss": -8.73,
+     "pf": 1.21,
+     "byExit": {
+      "time": 48,
+      "stop": 39,
+      "ma50": 12
+     },
+     "days": 14.1
+    },
+    "2026年後半": {
+     "trades": 237,
+     "win": 41,
+     "avg": 1.15,
+     "median": -10.0,
+     "avgWin": 16.93,
+     "avgLoss": -9.77,
+     "pf": 1.2,
+     "byExit": {
+      "stop": 52,
+      "ma50": 24,
+      "time": 23
+     },
+     "days": 9.7
+    }
+   },
+   "byDepth": {
+    "-20〜-25%": {
+     "trades": 1096,
+     "win": 65,
+     "avg": 5.7,
+     "median": 7.13,
+     "avgWin": 13.77,
+     "avgLoss": -8.97,
+     "pf": 2.79,
+     "byExit": {
+      "time": 38,
+      "ma50": 35,
+      "stop": 26
+     },
+     "days": 13.4
+    },
+    "-25〜-30%": {
+     "trades": 346,
+     "win": 68,
+     "avg": 8.09,
+     "median": 8.27,
+     "avgWin": 15.78,
+     "avgLoss": -8.42,
+     "pf": 4.02,
+     "byExit": {
+      "time": 47,
+      "ma50": 31,
+      "stop": 23
+     },
+     "days": 14.7
+    },
+    "-30%以下": {
+     "trades": 186,
+     "win": 67,
+     "avg": 10.57,
+     "median": 9.88,
+     "avgWin": 20.08,
+     "avgLoss": -8.93,
+     "pf": 4.61,
+     "byExit": {
+      "time": 46,
+      "ma50": 28,
+      "stop": 26
+     },
+     "days": 14.2
+    }
+   }
+  },
+  "d25": {
+   "label": "乖離-25%以下で買い・50日線で売り・損切り-10%・最長20日",
+   "all": {
+    "trades": 702,
+    "win": 64,
+    "avg": 8.01,
+    "median": 7.85,
+    "avgWin": 17.37,
+    "avgLoss": -8.91,
+    "pf": 3.53,
+    "byExit": {
+     "time": 44,
+     "ma50": 28,
+     "stop": 28
+    },
+    "days": 14.1
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 256,
+     "win": 39,
+     "avg": 0.89,
+     "median": -10.0,
+     "avgWin": 16.62,
+     "avgLoss": -9.2,
+     "pf": 1.16,
+     "byExit": {
+      "stop": 50,
+      "time": 35,
+      "ma50": 15
+     },
+     "days": 11.8
+    },
+    "TOPIXが200日線の下": {
+     "trades": 446,
+     "win": 79,
+     "avg": 12.1,
+     "median": 12.37,
+     "avgWin": 17.58,
+     "avgLoss": -8.42,
+     "pf": 7.82,
+     "byExit": {
+      "time": 50,
+      "ma50": 36,
+      "stop": 15
+     },
+     "days": 15.5
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 33,
+     "win": 42,
+     "avg": 0.22,
+     "median": -2.83,
+     "avgWin": 11.9,
+     "avgLoss": -8.39,
+     "pf": 1.05,
+     "byExit": {
+      "time": 45,
+      "stop": 45,
+      "ma50": 9
+     },
+     "days": 13.7
+    },
+    "2024年後半": {
+     "trades": 298,
+     "win": 75,
+     "avg": 10.09,
+     "median": 9.48,
+     "avgWin": 16.23,
+     "avgLoss": -8.17,
+     "pf": 5.91,
+     "byExit": {
+      "time": 56,
+      "ma50": 28,
+      "stop": 16
+     },
+     "days": 15.5
+    },
+    "2025年前半": {
+     "trades": 156,
+     "win": 81,
+     "avg": 14.47,
+     "median": 18.23,
+     "avgWin": 20.24,
+     "avgLoss": -9.79,
+     "pf": 8.68,
+     "byExit": {
+      "ma50": 48,
+      "time": 35,
+      "stop": 17
+     },
+     "days": 15.1
+    },
+    "2025年後半": {
+     "trades": 28,
+     "win": 36,
+     "avg": -1.27,
+     "median": -7.74,
+     "avgWin": 11.75,
+     "avgLoss": -8.51,
+     "pf": 0.77,
+     "byExit": {
+      "stop": 50,
+      "time": 43,
+      "ma50": 7
+     },
+     "days": 13.9
+    },
+    "2026年前半": {
+     "trades": 86,
+     "win": 47,
+     "avg": 2.33,
+     "median": -0.4,
+     "avgWin": 14.45,
+     "avgLoss": -8.21,
+     "pf": 1.53,
+     "byExit": {
+      "time": 47,
+      "stop": 40,
+      "ma50": 14
+     },
+     "days": 13.9
+    },
+    "2026年後半": {
+     "trades": 101,
+     "win": 39,
+     "avg": 1.86,
+     "median": -10.0,
+     "avgWin": 20.98,
+     "avgLoss": -10.16,
+     "pf": 1.3,
+     "byExit": {
+      "stop": 56,
+      "time": 23,
+      "ma50": 21
+     },
+     "days": 9.1
+    }
+   },
+   "byDepth": {
+    "-25〜-30%": {
+     "trades": 480,
+     "win": 63,
+     "avg": 7.11,
+     "median": 7.11,
+     "avgWin": 16.32,
+     "avgLoss": -8.8,
+     "pf": 3.2,
+     "byExit": {
+      "time": 44,
+      "stop": 28,
+      "ma50": 28
+     },
+     "days": 14.2
+    },
+    "-30%以下": {
+     "trades": 222,
+     "win": 67,
+     "avg": 9.96,
+     "median": 9.73,
+     "avgWin": 19.53,
+     "avgLoss": -9.16,
+     "pf": 4.26,
+     "byExit": {
+      "time": 44,
+      "ma50": 29,
+      "stop": 27
+     },
+     "days": 13.9
+    }
+   }
+  },
+  "d30": {
+   "label": "乖離-30%以下で買い・50日線で売り・損切り-10%・最長20日",
+   "all": {
+    "trades": 294,
+    "win": 63,
+    "avg": 9.06,
+    "median": 8.39,
+    "avgWin": 19.7,
+    "avgLoss": -9.26,
+    "pf": 3.66,
+    "byExit": {
+     "time": 43,
+     "stop": 31,
+     "ma50": 27
+    },
+    "days": 13.7
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 115,
+     "win": 35,
+     "avg": -0.08,
+     "median": -10.0,
+     "avgWin": 18.03,
+     "avgLoss": -9.74,
+     "pf": 0.99,
+     "byExit": {
+      "stop": 59,
+      "time": 30,
+      "ma50": 11
+     },
+     "days": 10.8
+    },
+    "TOPIXが200日線の下": {
+     "trades": 179,
+     "win": 82,
+     "avg": 14.94,
+     "median": 15.85,
+     "avgWin": 20.16,
+     "avgLoss": -8.16,
+     "pf": 10.92,
+     "byExit": {
+      "time": 51,
+      "ma50": 36,
+      "stop": 12
+     },
+     "days": 15.5
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 11,
+     "win": 55,
+     "avg": 4.08,
+     "median": 1.47,
+     "avgWin": 13.82,
+     "avgLoss": -7.6,
+     "pf": 2.18,
+     "byExit": {
+      "time": 64,
+      "stop": 27,
+      "ma50": 9
+     },
+     "days": 14.6
+    },
+    "2024年後半": {
+     "trades": 130,
+     "win": 74,
+     "avg": 12.05,
+     "median": 10.24,
+     "avgWin": 19.44,
+     "avgLoss": -8.8,
+     "pf": 6.23,
+     "byExit": {
+      "time": 50,
+      "ma50": 32,
+      "stop": 18
+     },
+     "days": 14.7
+    },
+    "2025年前半": {
+     "trades": 62,
+     "win": 82,
+     "avg": 15.45,
+     "median": 19.16,
+     "avgWin": 20.93,
+     "avgLoss": -10.0,
+     "pf": 9.71,
+     "byExit": {
+      "time": 44,
+      "ma50": 39,
+      "stop": 18
+     },
+     "days": 15.8
+    },
+    "2025年後半": {
+     "trades": 8,
+     "win": 25,
+     "avg": 0.13,
+     "median": -10.0,
+     "avgWin": 25.95,
+     "avgLoss": -8.48,
+     "pf": 1.02,
+     "byExit": {
+      "stop": 62,
+      "time": 25,
+      "ma50": 12
+     },
+     "days": 11.6
+    },
+    "2026年前半": {
+     "trades": 33,
+     "win": 39,
+     "avg": 1.29,
+     "median": -10.0,
+     "avgWin": 18.28,
+     "avgLoss": -9.75,
+     "pf": 1.22,
+     "byExit": {
+      "stop": 55,
+      "time": 33,
+      "ma50": 12
+     },
+     "days": 12.8
+    },
+    "2026年後半": {
+     "trades": 50,
+     "win": 36,
+     "avg": 1.03,
+     "median": -10.0,
+     "avgWin": 19.91,
+     "avgLoss": -9.59,
+     "pf": 1.17,
+     "byExit": {
+      "stop": 58,
+      "time": 28,
+      "ma50": 14
+     },
+     "days": 9.0
+    }
+   },
+   "byDepth": {
+    "-30%以下": {
+     "trades": 294,
+     "win": 63,
+     "avg": 9.06,
+     "median": 8.39,
+     "avgWin": 19.7,
+     "avgLoss": -9.26,
+     "pf": 3.66,
+     "byExit": {
+      "time": 43,
+      "stop": 31,
+      "ma50": 27
+     },
+     "days": 13.7
+    }
+   }
+  },
+  "d25_ud": {
+   "label": "乖離-25%以下＋買い集め（上げ日÷下げ日の出来高≧1）",
+   "all": {
+    "trades": 111,
+    "win": 63,
+    "avg": 8.69,
+    "median": 8.9,
+    "avgWin": 19.52,
+    "avgLoss": -9.79,
+    "pf": 3.4,
+    "byExit": {
+     "time": 38,
+     "stop": 32,
+     "ma50": 31
+    },
+    "days": 12.8
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 50,
+     "win": 40,
+     "avg": 1.03,
+     "median": -10.0,
+     "avgWin": 18.79,
+     "avgLoss": -10.8,
+     "pf": 1.16,
+     "byExit": {
+      "stop": 56,
+      "time": 30,
+      "ma50": 14
+     },
+     "days": 9.7
+    },
+    "TOPIXが200日線の下": {
+     "trades": 61,
+     "win": 82,
+     "avg": 14.97,
+     "median": 15.92,
+     "avgWin": 19.81,
+     "avgLoss": -7.02,
+     "pf": 12.82,
+     "byExit": {
+      "ma50": 44,
+      "time": 44,
+      "stop": 11
+     },
+     "days": 15.3
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 2,
+     "win": 50,
+     "avg": 0.63,
+     "median": 0.63,
+     "avgWin": 2.31,
+     "avgLoss": -1.05,
+     "pf": 2.2,
+     "byExit": {
+      "time": 100
+     },
+     "days": 20.0
+    },
+    "2024年後半": {
+     "trades": 45,
+     "win": 84,
+     "avg": 15.47,
+     "median": 15.92,
+     "avgWin": 19.54,
+     "avgLoss": -6.6,
+     "pf": 16.08,
+     "byExit": {
+      "ma50": 47,
+      "time": 44,
+      "stop": 9
+     },
+     "days": 15.7
+    },
+    "2025年前半": {
+     "trades": 15,
+     "win": 73,
+     "avg": 13.7,
+     "median": 16.27,
+     "avgWin": 22.32,
+     "avgLoss": -10.0,
+     "pf": 6.14,
+     "byExit": {
+      "ma50": 40,
+      "time": 33,
+      "stop": 27
+     },
+     "days": 12.5
+    },
+    "2025年後半": {
+     "trades": 3,
+     "win": 67,
+     "avg": 2.77,
+     "median": 6.26,
+     "avgWin": 9.16,
+     "avgLoss": -10.0,
+     "pf": 1.83,
+     "byExit": {
+      "time": 67,
+      "stop": 33
+     },
+     "days": 16.3
+    },
+    "2026年前半": {
+     "trades": 10,
+     "win": 20,
+     "avg": -6.67,
+     "median": -10.0,
+     "avgWin": 9.85,
+     "avgLoss": -10.8,
+     "pf": 0.23,
+     "byExit": {
+      "stop": 80,
+      "time": 10,
+      "ma50": 10
+     },
+     "days": 8.4
+    },
+    "2026年後半": {
+     "trades": 36,
+     "win": 44,
+     "avg": 3.33,
+     "median": -7.13,
+     "avgWin": 21.11,
+     "avgLoss": -10.89,
+     "pf": 1.55,
+     "byExit": {
+      "stop": 50,
+      "time": 33,
+      "ma50": 17
+     },
+     "days": 9.8
+    }
+   },
+   "byDepth": {
+    "-25〜-30%": {
+     "trades": 84,
+     "win": 62,
+     "avg": 6.96,
+     "median": 6.7,
+     "avgWin": 17.22,
+     "avgLoss": -9.71,
+     "pf": 2.88,
+     "byExit": {
+      "time": 39,
+      "stop": 32,
+      "ma50": 29
+     },
+     "days": 12.9
+    },
+    "-30%以下": {
+     "trades": 27,
+     "win": 67,
+     "avg": 14.08,
+     "median": 12.97,
+     "avgWin": 26.16,
+     "avgLoss": -10.07,
+     "pf": 5.2,
+     "byExit": {
+      "ma50": 37,
+      "time": 33,
+      "stop": 30
+     },
+     "days": 12.5
+    }
+   }
+  },
+  "d25_conf": {
+   "label": "乖離-25%以下＋反発確認（初めて上げた日の翌日に買い）",
+   "all": {
+    "trades": 651,
+    "win": 69,
+    "avg": 8.79,
+    "median": 8.81,
+    "avgWin": 16.64,
+    "avgLoss": -8.29,
+    "pf": 4.37,
+    "byExit": {
+     "time": 45,
+     "ma50": 33,
+     "stop": 22
+    },
+    "days": 14.7
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 225,
+     "win": 39,
+     "avg": 0.41,
+     "median": -6.36,
+     "avgWin": 15.15,
+     "avgLoss": -9.06,
+     "pf": 1.07,
+     "byExit": {
+      "stop": 48,
+      "time": 33,
+      "ma50": 19
+     },
+     "days": 11.8
+    },
+    "TOPIXが200日線の下": {
+     "trades": 426,
+     "win": 84,
+     "avg": 13.22,
+     "median": 14.15,
+     "avgWin": 17.01,
+     "avgLoss": -6.74,
+     "pf": 13.28,
+     "byExit": {
+      "time": 51,
+      "ma50": 41,
+      "stop": 8
+     },
+     "days": 16.3
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 32,
+     "win": 41,
+     "avg": -0.36,
+     "median": -7.78,
+     "avgWin": 12.47,
+     "avgLoss": -9.14,
+     "pf": 0.93,
+     "byExit": {
+      "stop": 50,
+      "time": 41,
+      "ma50": 9
+     },
+     "days": 13.5
+    },
+    "2024年後半": {
+     "trades": 281,
+     "win": 80,
+     "avg": 10.8,
+     "median": 10.77,
+     "avgWin": 15.14,
+     "avgLoss": -6.26,
+     "pf": 9.5,
+     "byExit": {
+      "time": 61,
+      "ma50": 30,
+      "stop": 9
+     },
+     "days": 16.3
+    },
+    "2025年前半": {
+     "trades": 145,
+     "win": 89,
+     "avg": 17.94,
+     "median": 19.72,
+     "avgWin": 21.37,
+     "avgLoss": -9.76,
+     "pf": 17.66,
+     "byExit": {
+      "ma50": 62,
+      "time": 30,
+      "stop": 8
+     },
+     "days": 15.9
+    },
+    "2025年後半": {
+     "trades": 24,
+     "win": 46,
+     "avg": -0.79,
+     "median": -5.08,
+     "avgWin": 9.27,
+     "avgLoss": -9.31,
+     "pf": 0.84,
+     "byExit": {
+      "stop": 50,
+      "time": 42,
+      "ma50": 8
+     },
+     "days": 14.4
+    },
+    "2026年前半": {
+     "trades": 78,
+     "win": 50,
+     "avg": 2.17,
+     "median": -0.45,
+     "avgWin": 13.28,
+     "avgLoss": -8.94,
+     "pf": 1.49,
+     "byExit": {
+      "time": 46,
+      "stop": 37,
+      "ma50": 17
+     },
+     "days": 14.2
+    },
+    "2026年後半": {
+     "trades": 91,
+     "win": 33,
+     "avg": -0.58,
+     "median": -10.0,
+     "avgWin": 16.36,
+     "avgLoss": -8.91,
+     "pf": 0.9,
+     "byExit": {
+      "stop": 54,
+      "ma50": 24,
+      "time": 22
+     },
+     "days": 8.8
+    }
+   },
+   "byDepth": {
+    "-25〜-30%": {
+     "trades": 468,
+     "win": 68,
+     "avg": 7.58,
+     "median": 7.53,
+     "avgWin": 15.2,
+     "avgLoss": -8.55,
+     "pf": 3.77,
+     "byExit": {
+      "time": 45,
+      "ma50": 32,
+      "stop": 23
+     },
+     "days": 14.7
+    },
+    "-30%以下": {
+     "trades": 183,
+     "win": 70,
+     "avg": 11.87,
+     "median": 13.1,
+     "avgWin": 20.23,
+     "avgLoss": -7.58,
+     "pf": 6.21,
+     "byExit": {
+      "time": 45,
+      "ma50": 36,
+      "stop": 19
+     },
+     "days": 14.8
+    }
+   }
+  },
+  "d25_tp10": {
+   "label": "乖離-25%以下・+10%で利確・損切り-10%・最長20日",
+   "all": {
+    "trades": 807,
+    "win": 71,
+    "avg": 4.81,
+    "median": 10.0,
+    "avgWin": 10.61,
+    "avgLoss": -9.48,
+    "pf": 2.76,
+    "byExit": {
+     "tp": 68,
+     "stop": 25,
+     "time": 8
+    },
+    "days": 5.7
+   },
+   "byMarket": {
+    "TOPIXが200日線の上": {
+     "trades": 305,
+     "win": 53,
+     "avg": 1.22,
+     "median": 7.42,
+     "avgWin": 10.6,
+     "avgLoss": -9.27,
+     "pf": 1.28,
+     "byExit": {
+      "tp": 50,
+      "stop": 40,
+      "time": 10
+     },
+     "days": 6.0
+    },
+    "TOPIXが200日線の下": {
+     "trades": 502,
+     "win": 82,
+     "avg": 6.99,
+     "median": 10.0,
+     "avgWin": 10.62,
+     "avgLoss": -9.8,
+     "pf": 5.02,
+     "byExit": {
+      "tp": 78,
+      "stop": 15,
+      "time": 7
+     },
+     "days": 5.5
+    }
+   },
+   "byPeriod": {
+    "2024年前半": {
+     "trades": 35,
+     "win": 51,
+     "avg": -0.03,
+     "median": 2.31,
+     "avgWin": 8.63,
+     "avgLoss": -9.2,
+     "pf": 0.99,
+     "byExit": {
+      "stop": 43,
+      "tp": 40,
+      "time": 17
+     },
+     "days": 8.4
+    },
+    "2024年後半": {
+     "trades": 330,
+     "win": 80,
+     "avg": 6.5,
+     "median": 10.0,
+     "avgWin": 10.38,
+     "avgLoss": -9.34,
+     "pf": 4.53,
+     "byExit": {
+      "tp": 77,
+      "stop": 15,
+      "time": 7
+     },
+     "days": 5.4
+    },
+    "2025年前半": {
+     "trades": 188,
+     "win": 80,
+     "avg": 6.7,
+     "median": 10.0,
+     "avgWin": 11.08,
+     "avgLoss": -10.56,
+     "pf": 4.14,
+     "byExit": {
+      "tp": 76,
+      "stop": 19,
+      "time": 6
+     },
+     "days": 5.6
+    },
+    "2025年後半": {
+     "trades": 29,
+     "win": 45,
+     "avg": -0.39,
+     "median": -3.54,
+     "avgWin": 10.0,
+     "avgLoss": -8.84,
+     "pf": 0.92,
+     "byExit": {
+      "stop": 45,
+      "tp": 45,
+      "time": 10
+     },
+     "days": 8.8
+    },
+    "2026年前半": {
+     "trades": 99,
+     "win": 59,
+     "avg": 2.18,
+     "median": 10.0,
+     "avgWin": 9.76,
+     "avgLoss": -8.54,
+     "pf": 1.62,
+     "byExit": {
+      "tp": 54,
+      "stop": 32,
+      "time": 14
+     },
+     "days": 7.5
+    },
+    "2026年後半": {
+     "trades": 126,
+     "win": 56,
+     "avg": 2.19,
+     "median": 10.0,
+     "avgWin": 11.82,
+     "avgLoss": -9.86,
+     "pf": 1.5,
+     "byExit": {
+      "tp": 55,
+      "stop": 41,
+      "time": 4
+     },
+     "days": 3.7
+    }
+   },
+   "byDepth": {
+    "-25〜-30%": {
+     "trades": 546,
+     "win": 70,
+     "avg": 4.53,
+     "median": 10.0,
+     "avgWin": 10.51,
+     "avgLoss": -9.41,
+     "pf": 2.6,
+     "byExit": {
+      "tp": 65,
+      "stop": 25,
+      "time": 10
+     },
+     "days": 6.4
+    },
+    "-30%以下": {
+     "trades": 261,
+     "win": 74,
+     "avg": 5.41,
+     "median": 10.0,
+     "avgWin": 10.82,
+     "avgLoss": -9.64,
+     "pf": 3.12,
+     "byExit": {
+      "tp": 72,
+      "stop": 24,
+      "time": 3
+     },
+     "days": 4.3
+    }
+   }
+  }
+ },
+ "openSignals": [
+  {
+   "code": "6752",
+   "date": "2026-11-06",
+   "ext": -27.5
+  },
+  {
+   "code": "6753",
+   "date": "2026-12-02",
+   "ext": -25.2
+  },
+  {
+   "code": "6754",
+   "date": "2026-11-05",
+   "ext": -28.0
+  },
+  {
+   "code": "6762",
+   "date": "2026-11-06",
+   "ext": -27.5
+  },
+  {
+   "code": "6779",
+   "date": "2026-11-05",
+   "ext": -30.5
+  },
+  {
+   "code": "6787",
+   "date": "2026-11-06",
+   "ext": -39.7
+  },
+  {
+   "code": "6800",
+   "date": "2026-11-05",
+   "ext": -28.4
+  },
+  {
+   "code": "6857",
+   "date": "2026-11-20",
+   "ext": -27.4
+  },
+  {
+   "code": "6871",
+   "date": "2026-11-05",
+   "ext": -31.6
+  },
+  {
+   "code": "6925",
+   "date": "2026-11-06",
+   "ext": -27.9
+  },
+  {
+   "code": "6941",
+   "date": "2026-11-05",
+   "ext": -26.5
+  },
+  {
+   "code": "6961",
+   "date": "2026-11-05",
+   "ext": -25.8
+  },
+  {
+   "code": "6962",
+   "date": "2026-11-25",
+   "ext": -25.7
+  },
+  {
+   "code": "6963",
+   "date": "2026-11-05",
+   "ext": -28.0
+  },
+  {
+   "code": "6976",
+   "date": "2026-11-05",
+   "ext": -29.3
+  },
+  {
+   "code": "6981",
+   "date": "2026-11-05",
+   "ext": -30.6
+  },
+  {
+   "code": "6996",
+   "date": "2026-11-06",
+   "ext": -28.6
+  },
+  {
+   "code": "6997",
+   "date": "2026-11-06",
+   "ext": -42.0
+  },
+  {
+   "code": "7012",
+   "date": "2026-11-20",
+   "ext": -29.9
+  },
+  {
+   "code": "7071",
+   "date": "2026-11-18",
+   "ext": -27.1
+  },
+  {
+   "code": "7220",
+   "date": "2026-11-06",
+   "ext": -26.4
+  },
+  {
+   "code": "7383",
+   "date": "2026-11-20",
+   "ext": -26.5
+  },
+  {
+   "code": "7384",
+   "date": "2026-11-06",
+   "ext": -26.2
+  },
+  {
+   "code": "7456",
+   "date": "2026-11-19",
+   "ext": -25.7
+  },
+  {
+   "code": "7600",
+   "date": "2026-11-05",
+   "ext": -30.6
+  },
+  {
+   "code": "7715",
+   "date": "2026-11-20",
+   "ext": -26.0
+  },
+  {
+   "code": "7717",
+   "date": "2026-11-05",
+   "ext": -27.2
+  },
+  {
+   "code": "7721",
+   "date": "2026-11-06",
+   "ext": -28.5
+  },
+  {
+   "code": "7729",
+   "date": "2026-11-05",
+   "ext": -27.0
+  },
+  {
+   "code": "7735",
+   "date": "2026-11-06",
+   "ext": -40.4
+  },
+  {
+   "code": "7826",
+   "date": "2026-11-20",
+   "ext": -28.5
+  },
+  {
+   "code": "8343",
+   "date": "2026-11-06",
+   "ext": -25.8
+  },
+  {
+   "code": "8344",
+   "date": "2026-11-20",
+   "ext": -25.4
+  },
+  {
+   "code": "8362",
+   "date": "2026-11-25",
+   "ext": -29.2
+  },
+  {
+   "code": "8366",
+   "date": "2026-11-20",
+   "ext": -27.8
+  },
+  {
+   "code": "8550",
+   "date": "2026-11-20",
+   "ext": -27.4
+  },
+  {
+   "code": "8551",
+   "date": "2026-11-20",
+   "ext": -25.1
+  },
+  {
+   "code": "9424",
+   "date": "2026-11-25",
+   "ext": -27.8
+  },
+  {
+   "code": "9612",
+   "date": "2026-11-24",
+   "ext": -25.0
+  },
+  {
+   "code": "9984",
+   "date": "2026-11-05",
+   "ext": -27.4
+  }
+ ]
+}
