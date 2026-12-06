@@ -55,6 +55,13 @@ VARIANTS = {
     "e25":      {"label": "25日線乖離-10%以下（200日線の条件なし）・25日線で売り・最長15日", "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
     "down3":    {"label": "3日続落で計-7%以下＋200日線の上・5日線超えの引けで売り・最長10日", "down3": -7, "above200": True, "stop": 0.08, "exit": "ma5close", "hold": 10},
     "bb2":      {"label": "ボリンジャー-2σ割れ＋200日線の上・20日線で売り・最長15日", "bb": -2, "above200": True, "stop": 0.08, "exit": "ma20", "hold": 15},
+    # ---- 市場全体の短期的な投げ売り＋個別の売られすぎ ----
+    "w3_bb":    {"label": "TOPIX3日で-3%以下＋ボリンジャー-2σ割れ・20日線で売り", "m_ret3": -3, "bb": -2, "stop": 0.08, "exit": "ma20", "hold": 15},
+    "w3_e25":   {"label": "TOPIX3日で-3%以下＋25日線乖離-10%以下・25日線で売り", "m_ret3": -3, "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
+    "wr_bb":    {"label": "TOPIXのRSI(2)<10＋ボリンジャー-2σ割れ・20日線で売り", "m_rsi2": 10, "bb": -2, "stop": 0.08, "exit": "ma20", "hold": 15},
+    "wr_e25":   {"label": "TOPIXのRSI(2)<10＋25日線乖離-10%以下・25日線で売り", "m_rsi2": 10, "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
+    "wb_e25":   {"label": "全銘柄の15%以上が25日線-10%以下（投げ売りの広がり）＋本銘柄も25日線乖離-10%以下", "breadth": 15, "ext25": -10, "stop": 0.08, "exit": "ma25", "hold": 15},
+    "w3_bb200": {"label": "TOPIX3日で-3%以下＋ボリンジャー-2σ割れ＋200日線の上（質の良い銘柄）", "m_ret3": -3, "bb": -2, "above200": True, "stop": 0.08, "exit": "ma20", "hold": 15},
 }
 
 
@@ -145,6 +152,12 @@ def signal(a: dict, t: int, v: dict) -> bool:
         return False
     if v.get("ud") and not (a["ud"][t] >= v["ud"]):
         return False
+    if "m_ret3" in v and not (a["m_ret3"][t] <= v["m_ret3"]):
+        return False
+    if "m_rsi2" in v and not (a["m_rsi2"][t] < v["m_rsi2"]):
+        return False
+    if "breadth" in v and not (a["breadth"][t] >= v["breadth"]):
+        return False
     return True
 
 
@@ -189,6 +202,23 @@ def main():
     if len(A) < len(tickers) * 0.5:
         sys.exit("株価の取得に失敗した銘柄が多すぎます。時間をおいて再実行してください。")
 
+    # 市場全体の状態：TOPIX の3日騰落率・RSI(2)、25日線から-10%以下に離れた銘柄の割合（投げ売りの広がり）
+    m_ret3 = (mc / mc.shift(3) - 1) * 100
+    md = mc.diff()
+    m_rsi2 = (100 - 100 / (1 + md.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean()
+                         / (-md).clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean().replace(0, np.nan))).fillna(100)
+    E = pd.DataFrame({tk: pd.Series(a["ext25"], index=a["idx"]) for tk, a in A.items()})
+    breadth = ((E <= -10).sum(axis=1) / E.notna().sum(axis=1).replace(0, np.nan) * 100).fillna(0)
+    for a in A.values():
+        a["m_ret3"] = m_ret3.reindex(a["idx"]).to_numpy(float)
+        a["m_rsi2"] = m_rsi2.reindex(a["idx"]).to_numpy(float)
+        a["breadth"] = breadth.reindex(a["idx"]).to_numpy(float)
+    years = max(1e-9, (len(mc) - 60) / 245)
+    mkt_days = {"TOPIX3日で-3%以下": int((m_ret3.iloc[60:] <= -3).sum()),
+                "TOPIXのRSI(2)<10": int((m_rsi2.iloc[60:] < 10).sum()),
+                "投げ売りの広がり15%以上": int((breadth.iloc[60:] >= 15).sum())}
+    log("市場の条件を満たした日数（年あたり）:", {k: round(x / years, 1) for k, x in mkt_days.items()})
+
     # 比較の基準：同じ期間に「どの銘柄でも翌日寄りで買って20日後の終値で売った」平均
     base = []
     for a in A.values():
@@ -210,6 +240,7 @@ def main():
     recent = []
     for vk, v in VARIANTS.items():
         trades, by_mkt, by_period, by_depth = [], {"up": [], "down": []}, {}, {}
+        sig_dates = set()
         for tk, a in A.items():
             ext, n = a["ext"], len(a["close"])
             busy_until = -1
@@ -225,22 +256,25 @@ def main():
                     continue
                 trades.append(res)
                 d = a["idx"][t]
+                sig_dates.add(d)
                 up = bool(mkt_up.asof(d)) if len(mkt_up) else False
                 by_mkt["up" if up else "down"].append(res)
                 by_period.setdefault(f"{d.year}年{'前半' if d.month <= 6 else '後半'}", []).append(res)
                 depth = ("50日線乖離 -20%未満" if not ext[t] <= -20 else "-20〜-25%" if ext[t] > -25
                          else "-25〜-30%" if ext[t] > -30 else "-30%以下")
                 by_depth.setdefault(depth, []).append(res)
-        out_v[vk] = {"label": v["label"], "all": {**summarize(trades), "perMonth": round(len(trades) / months, 1)},
+        out_v[vk] = {"label": v["label"], "all": {**summarize(trades), "perMonth": round(len(trades) / months, 1),
+                                                  "signalDaysPerYear": round(len(sig_dates) / years, 1)},
                      "byMarket": {"TOPIXが200日線の上": summarize(by_mkt["up"]), "TOPIXが200日線の下": summarize(by_mkt["down"])},
                      "byPeriod": {k: summarize(x) for k, x in sorted(by_period.items())},
                      "byDepth": {k: summarize(x) for k, x in sorted(by_depth.items())}}
         g = out_v[vk]["all"]
-        log(f"{v['label']}: {g.get('trades')}回（月{g.get('perMonth')}回） 勝率{g.get('win')}% 平均{g.get('avg')}% PF{g.get('pf')} 平均{g.get('days')}日")
+        log(f"{v['label']}: {g.get('trades')}回（月{g.get('perMonth')}回・年{g.get('signalDaysPerYear')}日） 勝率{g.get('win')}% 平均{g.get('avg')}% PF{g.get('pf')} 平均{g.get('days')}日")
 
     out = {"updated": datetime.now(JST).isoformat(timespec="minutes"), "universe": len(A),
            "from": str(mc.index[60].date()), "to": str(mc.index[-1].date()),
            "baseline20d": baseline, "baseline5d": baseline5,
+           "marketDaysPerYear": {k: round(x / years, 1) for k, x in mkt_days.items()},
            "note": "手数料・スリッページ・貸借の制約は考慮していない。今の構成銘柄で計算（上場廃止は含まれない）。",
            "variants": out_v, "openSignals": recent[-40:]}
     (DATA / "backtest_oversold.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
