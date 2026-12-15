@@ -1,0 +1,47 @@
+name: バックテスト（直近ランキングの答え合わせ）
+
+on:
+  workflow_dispatch:          # Actions 画面の「Run workflow」で手動実行する
+    inputs:
+      from:
+        description: "この日以降のランキングを検証（例 2026-12-01）"
+        required: false
+        default: "2026-12-01"
+
+permissions:
+  contents: write
+
+concurrency: backtest-recent
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 指定日以降のトップ3・45点以上を再現して、今日まで売買を追う
+        run: python scripts/backtest_recent.py
+        env:
+          BT_FROM: ${{ inputs.from }}
+          UNIVERSE: ${{ vars.UNIVERSE }}
+          MIN_TURNOVER: ${{ vars.MIN_TURNOVER }}
+      - name: 結果を保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest_recent.json
+          git diff --cached --quiet && echo "変更なし" && exit 0
+          git commit -m "直近ランキングの答え合わせ（$(TZ=Asia/Tokyo date +%F)）"
+          # 結果以外の変更（銘柄一覧の自動更新など）は捨てる。残っていると同期（pull --rebase）が失敗するため
+          git reset --hard HEAD
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
