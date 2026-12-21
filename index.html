@@ -149,7 +149,7 @@ const store = {
 };
 const state = { secPeriod: store.get('secPeriod', 'm1'), sector: null, tab: store.get('tab', 'pass'), filters: new Set(), sort: store.get('sort', 'rs'), q: '', limit: 60 };
 let stars = new Set(store.get('stars', []));
-let D = null, HIST = {}, EXCL = {};
+let D = null, HIST = {}, EXCL = {}, DISC = { tob: {}, dilution: {} };
 const norm = s => String(s ?? '').normalize('NFKC').toLowerCase();
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sgn = (v, d = 1, unit = '%') => v == null ? '—' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v.toFixed(d)}${unit}</span>`;
@@ -264,6 +264,7 @@ function longScore(i) {
   if (!i.pivot || !i.close) return null;
   if (frozen(i)) return null;                         // 値動き停止はトップ3から除外
   const dte = daysTo(i); if (dte != null && dte >= 0 && dte <= 14) return null;  // 決算前14日以内は除外
+  if (DISC.dilution?.[i.code]) return null;           // 増資・新株予約権などの届出から60日以内は除外（EDINET）
   const r = i.close / i.pivot - 1;
   if (r < -0.03 || r > 0.05) return null;
   if ((i.rs ?? 0) < RS_MIN) return null;              // 足切り：RS 80以上
@@ -331,7 +332,7 @@ function top3(items) {
       ${rest.map((x, k) => row(x, k + 3)).join('')}</details>
     ${!good.length ? `<div class="why" style="margin-top:4px">今日は${GOOD}点以上の候補がありません。</div>` : ''}
     ${ms !== '上昇トレンド' ? `<div class="warn">⚠ 地合いが「${esc(ms)}」です。オニールは上昇トレンド以外での新規買いを勧めていません。</div>` : ''}
-    <div class="why" style="margin-top:4px">ミネルヴィニの重視点に沿った配点（VCP・ベースの質30／リーダー性25〈RS・RSライン〉／ブレイクの出来高15／リスクの小ささ15／業績10／ステージの若さ5）による機械的な順位です。RS 80以上で、ピボットの-3%〜+5%にいる銘柄だけが対象で、決算前14日以内と値動きが止まった銘柄（TOB等）は除外しています。</div>
+    <div class="why" style="margin-top:4px">ミネルヴィニの重視点に沿った配点（VCP・ベースの質30／リーダー性25〈RS・RSライン〉／ブレイクの出来高15／リスクの小ささ15／業績10／ステージの若さ5）による機械的な順位です。RS 80以上で、ピボットの-3%〜+5%にいる銘柄だけが対象で、決算前14日以内、値動きが止まった銘柄、TOBの対象、増資などの届出から60日以内の銘柄（TOBと増資は金融庁EDINETの開示から自動判定）は除外しています。</div>
     <div class="why" style="margin-top:4px">過去のバックテストでは、点数が高いほど成績が良く（${GOOD}点以上は1回あたりの期待値が損切り幅の約1倍）、上位3つに絞るより${GOOD}点以上から幅広く選ぶほうが安定していました。</div></section>`;
 }
 
@@ -420,6 +421,7 @@ function card(i) {
     i.ud >= 1.2 && '<span class="pill">買い集め</span>', i.ud != null && i.ud <= 0.8 && '<span class="pill warn">売り抜け</span>',
     i.extended && `<span class="pill warn">伸びすぎ +${i.ext50.toFixed(0)}%</span>`,
     frozen(i) && '<span class="pill hot">⚠ 値動き停止（TOB等？）</span>',
+    DISC.dilution?.[i.code] && `<span class="pill warn">⚠ 増資等の届出 ${esc(DISC.dilution[i.code].date.slice(5).replace('-', '/'))}</span>`,
     (d => d != null && d >= 0 && d <= 14 && `<span class="pill warn">決算まで${d}日</span>`)(daysTo(i)),
     s > 1 && `<span class="pill gray">${s}日連続</span>`, i.scale && `<span class="pill gray">${esc(i.scale)}</span>`].filter(Boolean).join('');
   return `<article class="card">
@@ -576,7 +578,8 @@ async function boot() {
     try { const g = await fetch('data/market_signal.json', { cache: 'no-cache' }); SIG = g.ok ? await g.json() : null; } catch { SIG = null; }
     try { const g = await fetch('data/backtest_oversold.json', { cache: 'no-cache' }); OSBT = g.ok ? await g.json() : null; } catch { OSBT = null; }
     try { const x = await fetch('data/exclude.json', { cache: 'no-cache' }); EXCL = x.ok ? await x.json() : {}; } catch { EXCL = {}; }
-    D.items = D.items.filter(i => !EXCL[i.code]);   // TOBなどで除外した銘柄を外す（data/exclude.json）
+    try { const x = await fetch('data/disclosures.json', { cache: 'no-cache' }); const j = x.ok ? await x.json() : null; DISC = { tob: j?.tob || {}, dilution: j?.dilution || {} }; } catch { DISC = { tob: {}, dilution: {} }; }
+    D.items = D.items.filter(i => !EXCL[i.code] && !DISC.tob[i.code]);   // TOBなどで除外した銘柄を外す（手動：exclude.json／自動：EDINETの公開買付け）
     render();
   } catch (e) {
     $('#sub').textContent = ''; $('#main').innerHTML = `<div class="empty">データを読み込めませんでした。最初の自動実行が終わるまでお待ちください。（${esc(e.message)}）</div>`;
