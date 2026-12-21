@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import sys
@@ -61,10 +62,24 @@ def frozen(i):
     return (con and con[-1] <= 2) or (i.get("atrPct") is not None and i["atrPct"] <= 0.5)
 
 
+@functools.lru_cache(maxsize=1)
+def disc():
+    """EDINETの開示から自動判定した TOB対象・増資の届出（data/disclosures.json）。"""
+    j = load("disclosures.json", {}) or {}
+    return j.get("tob") or {}, j.get("dilution") or {}
+
+
+def excluded():
+    """手動の除外（exclude.json）＋ TOBの対象（EDINET）。"""
+    return {**load("exclude.json", {}), **disc()[0]}
+
+
 def long_score(i):
     """index.html の longScore と同じ計算（ミネルヴィニの重視点に沿った配点）。"""
     p, c = i.get("pivot"), i.get("close")
     if not p or not c:
+        return None
+    if i.get("code") in disc()[1]:                        # 増資・新株予約権などの届出から60日以内は除外
         return None
     r = c / p - 1
     if r < -0.03 or r > 0.05 or frozen(i) or (i.get("rs") or 0) < RS_MIN:
@@ -134,7 +149,7 @@ def main():
     # ---- ① 45点以上の買い候補 ----
     screen = load("screen.json", None)
     if screen:
-        excl = load("exclude.json", {})
+        excl = excluded()
         scored = []
         for i in screen.get("items", []):
             if i.get("ttPass") != 8 or i.get("code") in excl:
@@ -180,7 +195,7 @@ def main():
         w = screen["washout"]
         active = bool(w.get("active"))
         if active and not prev.get("washout"):
-            excl = load("exclude.json", {})
+            excl = excluded()
             cands = sorted([i for i in screen.get("items", []) if i.get("ext25") is not None
                             and i["ext25"] <= -10 and i.get("code") not in excl], key=lambda i: i["ext25"])
             lines = [f"全銘柄の{w['breadth25']}%が25日線から-10%以下（基準{w['threshold']}%）"]
