@@ -46,7 +46,7 @@
   "9902"
  ],
  "signal": "go",
- "cover": false,
- "updated": "2026-12-26T00:15+09:00",
+ "cover": true,
+ "updated": "2026-12-26T00:18+09:00",
  "washout": false
 }
