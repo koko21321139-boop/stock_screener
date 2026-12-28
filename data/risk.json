@@ -1,0 +1,221 @@
+{
+ "proxy": "SMH",
+ "bad_weeks": 16,
+ "stocks": {
+  "285A.T": {
+   "from": "2024-12-18",
+   "to": "2026-12-25",
+   "vol_pct": 103.0,
+   "max_dd_pct": -80.9,
+   "now_dd_pct": -75.5,
+   "corr_proxy": 0.54,
+   "bad_week_mean_pct": -14.5,
+   "bad_week_n": 11,
+   "other_week_mean_pct": 5.7
+  },
+  "4062.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 76.6,
+   "max_dd_pct": -65.8,
+   "now_dd_pct": -58.3,
+   "corr_proxy": 0.56,
+   "bad_week_mean_pct": -10.9,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 2.5
+  },
+  "4519.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 40.7,
+   "max_dd_pct": -41.9,
+   "now_dd_pct": -29.8,
+   "corr_proxy": 0.02,
+   "bad_week_mean_pct": -1.7,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 0.6
+  },
+  "4894.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 80.4,
+   "max_dd_pct": -68.9,
+   "now_dd_pct": -58.5,
+   "corr_proxy": 0.2,
+   "bad_week_mean_pct": -8.4,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 2.1
+  },
+  "6324.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 73.5,
+   "max_dd_pct": -61.0,
+   "now_dd_pct": -26.9,
+   "corr_proxy": 0.41,
+   "bad_week_mean_pct": -9.8,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 2.0
+  },
+  "7012.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 53.6,
+   "max_dd_pct": -59.1,
+   "now_dd_pct": -46.6,
+   "corr_proxy": 0.38,
+   "bad_week_mean_pct": -6.2,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.9
+  },
+  "8086.T": {
+   "from": "2023-12-28",
+   "to": "2026-12-25",
+   "vol_pct": 23.3,
+   "max_dd_pct": -24.7,
+   "now_dd_pct": -8.5,
+   "corr_proxy": -0.06,
+   "bad_week_mean_pct": 0.3,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 0.3
+  },
+  "ABCL": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 74.6,
+   "max_dd_pct": -67.7,
+   "now_dd_pct": -24.8,
+   "corr_proxy": 0.3,
+   "bad_week_mean_pct": -4.9,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.7
+  },
+  "ABSI": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 100.0,
+   "max_dd_pct": -66.1,
+   "now_dd_pct": -33.0,
+   "corr_proxy": 0.33,
+   "bad_week_mean_pct": -9.3,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 2.4
+  },
+  "ALEC": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 91.7,
+   "max_dd_pct": -88.8,
+   "now_dd_pct": -59.4,
+   "corr_proxy": 0.26,
+   "bad_week_mean_pct": -9.1,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.3
+  },
+  "ARWR": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 64.4,
+   "max_dd_pct": -74.7,
+   "now_dd_pct": -50.8,
+   "corr_proxy": 0.37,
+   "bad_week_mean_pct": -7.3,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.5
+  },
+  "DNLI": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 61.7,
+   "max_dd_pct": -63.7,
+   "now_dd_pct": -29.0,
+   "corr_proxy": 0.39,
+   "bad_week_mean_pct": -5.4,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.0
+  },
+  "LLY": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 35.5,
+   "max_dd_pct": -34.5,
+   "now_dd_pct": -6.7,
+   "corr_proxy": 0.14,
+   "bad_week_mean_pct": -1.9,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.0
+  },
+  "RLAY": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 75.7,
+   "max_dd_pct": -83.4,
+   "now_dd_pct": -2.9,
+   "corr_proxy": 0.39,
+   "bad_week_mean_pct": -6.7,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.9
+  },
+  "RXRX": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 85.7,
+   "max_dd_pct": -84.2,
+   "now_dd_pct": -81.6,
+   "corr_proxy": 0.46,
+   "bad_week_mean_pct": -12.4,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.3
+  },
+  "SDGR": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 64.9,
+   "max_dd_pct": -69.1,
+   "now_dd_pct": -32.3,
+   "corr_proxy": 0.3,
+   "bad_week_mean_pct": -4.7,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 0.7
+  },
+  "SMH": {
+   "from": "2023-12-29",
+   "to": "2026-12-28",
+   "vol_pct": 41.3,
+   "max_dd_pct": -40.2,
+   "now_dd_pct": -32.3,
+   "corr_proxy": 1.0,
+   "bad_week_mean_pct": -9.3,
+   "bad_week_n": 16,
+   "other_week_mean_pct": 1.9
+  }
+ },
+ "group_corr": {
+  "日本・半導体ロボ": {
+   "日本・半導体ロボ": 0.41,
+   "日本・医療": 0.09,
+   "米国・AI創薬": 0.16,
+   "米国・脳の薬": 0.12
+  },
+  "日本・医療": {
+   "日本・半導体ロボ": 0.09,
+   "日本・医療": 0.09,
+   "米国・AI創薬": 0.07,
+   "米国・脳の薬": 0.09
+  },
+  "米国・AI創薬": {
+   "日本・半導体ロボ": 0.16,
+   "日本・医療": 0.07,
+   "米国・AI創薬": 0.48,
+   "米国・脳の薬": 0.29
+  },
+  "米国・脳の薬": {
+   "日本・半導体ロボ": 0.12,
+   "日本・医療": 0.09,
+   "米国・AI創薬": 0.29,
+   "米国・脳の薬": 0.29
+  }
+ },
+ "missing": [],
+ "updated": "2026-12-29T06:00+09:00"
+}
