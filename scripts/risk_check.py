@@ -16,6 +16,28 @@ PROXY = "SMH"  # AI・半導体の動きの代わりに使う米国のETF
 STOCKS = [t for g in GROUPS.values() for t in g]
 
 
+SAFE = ["4519.T", "8086.T", "LLY"]
+
+
+def basket(px: pd.DataFrame, share=0.4, limit=0.10) -> dict:
+    """値動きの大きい銘柄を毎日均等に持つ枠。枠以外は値動きゼロと仮定する。"""
+    cols = [t for t in STOCKS if t not in SAFE and t in px]
+    r = px[cols].ffill(limit=5).pct_change(fill_method=None).mean(axis=1).fillna(0)
+    v = (1 + r).cumprod()
+    dd = v / v.cummax() - 1
+    need = -limit / share
+    hits, inside = [], False
+    for d, x in dd.items():
+        if not inside and x <= need:
+            hits.append(str(d.date())); inside = True
+        elif x == 0:
+            inside = False
+    return {"n": len(cols), "max_dd_pct": round(float(dd.min() * 100), 1),
+            "now_dd_pct": round(float(dd.iloc[-1] * 100), 1),
+            "trigger_drop_pct": round(need * 100, 1), "trigger_dates": hits,
+            "worst_20d_pct": round(float(v.pct_change(20).min() * 100), 1)}
+
+
 def analyze(px: pd.DataFrame) -> dict:
     px = px.sort_index()
     weekly = px.ffill(limit=5).resample("W-FRI").last()
@@ -50,7 +72,7 @@ def analyze(px: pd.DataFrame) -> dict:
 
     names = list(GROUPS)
     return {
-        "proxy": PROXY, "bad_weeks": len(bad), "stocks": stocks,
+        "basket": basket(px), "proxy": PROXY, "bad_weeks": len(bad), "stocks": stocks,
         "group_corr": {a: {b: mean_corr(GROUPS[a], GROUPS[b]) for b in names} for a in names},
         "missing": [t for t in STOCKS + [PROXY] if t not in stocks],
     }
