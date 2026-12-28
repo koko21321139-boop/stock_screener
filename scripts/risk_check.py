@@ -31,6 +31,8 @@ def analyze(px: pd.DataFrame) -> dict:
         r = p.pct_change().dropna()
         b = wr.loc[bad, t].dropna()
         stocks[t] = {
+            "worst_day": [str(r.idxmin().date()), round(float(r.min() * 100), 1)],
+            "peak": [str(p.idxmax().date()), round(float(p.max()), 1)], "last": round(float(p.iloc[-1]), 1),
             "from": str(p.index[0].date()), "to": str(p.index[-1].date()),
             "vol_pct": round(float(r.std() * np.sqrt(252) * 100), 1),
             "max_dd_pct": round(float((p / p.expanding().max() - 1).min() * 100), 1),
